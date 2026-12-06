@@ -1287,9 +1287,22 @@ body.locked .app,body.locked .fab,body.locked #bgfx,body.locked #fxtop,body.lock
 .card .gd-help{color:var(--muted)}.card .gd-help b{color:var(--ink)}
 @media (max-width:720px){.gdock{width:170px;bottom:76px;left:8px}}
 /* ---- курсор жестов и осколки ---- */
-.gcur{position:fixed;left:0;top:0;width:0;height:0;z-index:100003;pointer-events:none}
-.gcur i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;border:2px solid #34D399;outline:1px solid rgba(15,23,42,.4);box-shadow:0 0 14px rgba(52,211,153,.7),inset 0 0 8px rgba(52,211,153,.4);background:rgba(52,211,153,.12);transition:transform .08s,background .08s}
-.gcur.down i{background:rgba(52,211,153,.6);transform:scale(.65)}.gcur.scroll i{border-style:dashed;border-radius:12px}
+.ag-brand .logo{display:block;height:38px;width:auto}
+.ag-brand{align-items:center}
+.tnote textarea,.tpage .tnote textarea,.note-card textarea,#td-note,#note-in:not([data-nk]){max-height:none!important;overflow:hidden;resize:none;field-sizing:content}
+.pimgs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.pimgw{position:relative;display:inline-block}.pimg-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,23,42,.82);color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}.pimg-x:hover{background:#B3261E}
+.pimg{border:1px solid var(--line);border-radius:10px;padding:0;background:var(--surface);cursor:zoom-in;overflow:hidden;line-height:0}
+.pimg img{display:block;max-height:180px;max-width:min(100%,420px);width:auto;height:auto}
+#dlg.pimgdlg{max-width:96vw;padding:12px}#dlg.pimgdlg img{max-width:90vw;max-height:78vh;display:block;border-radius:8px}
+.aia{position:fixed;right:16px;bottom:16px;z-index:100001;display:flex;align-items:center;gap:8px;max-width:min(340px,calc(100vw - 32px));padding:8px 14px 8px 10px;border-radius:18px;background:rgba(15,23,42,.94);color:#E2E8F0;border:1px solid rgba(52,211,153,.5);text-decoration:none;font-size:13px;line-height:1.3;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.aia:hover{border-color:rgba(110,231,183,.9)}
+.aia-dot{flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#6EE7B7 55%,#059669);box-shadow:0 0 10px rgba(52,211,153,.9)}
+.aia[data-state=speak] .aia-dot,.aia[data-state=listen] .aia-dot{animation:aiap .8s ease-in-out infinite alternate}
+.aia[data-state=think] .aia-dot{animation:aiap .45s linear infinite alternate;background:radial-gradient(circle at 35% 35%,#fff,#FCD34D 55%,#D97706)}
+@keyframes aiap{from{transform:scale(.8)}to{transform:scale(1.25)}}
+.aia-st{font-weight:600;white-space:nowrap}.aia-tx{opacity:.85;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.aia-tx:empty{display:none}
+@media (max-width:720px){.aia{bottom:76px;right:8px}}
 .shd-ov{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:90000;pointer-events:none}
 .vmeter{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--jv-dim)}.vmeter meter{flex:1;height:10px}
 /* ---- ассистент: действия и голос ---- */
@@ -2003,7 +2016,7 @@ function vProject(id){
     <header class="psec-head"><span class="psec-ico">${ICON_NOTE}</span><div><h2 id="h-notes">Заметки</h2><p>Без сроков. В общий список задач не попадают.</p></div><span class="psec-count">${p.notes.length}</span></header>
     <div class="psec-body">
       <div class="addrow" style="margin-bottom:8px"><textarea id="note-in" rows="1" placeholder="Заметка или важная информация по проекту…" aria-label="Новая заметка"></textarea><button class="btn small primary" data-act="note-add" data-id="${p.id}" type="button">Добавить</button></div>
-      ${p.notes.length?`<div class="list">${p.notes.map(n=>`<div class="card note-card"><textarea rows="1" data-change="note-edit" data-id="${p.id}" data-n="${n.id}" aria-label="Текст заметки">${esc(n.text)}</textarea><span class="tn-date">${fdate(n.t)}</span><button class="ibtn shown sm" data-act="note-del" data-id="${p.id}" data-n="${n.id}" type="button" aria-label="Удалить заметку">${ICON_X}</button></div>`).join('')}</div>`:'<div class="empty" style="padding:8px">Заметок пока нет.</div>'}
+      ${p.notes.length?`<div class="list">${p.notes.map(n=>`<div class="card note-card"><textarea rows="1" data-change="note-edit" data-id="${p.id}" data-n="${n.id}" aria-label="Текст заметки">${esc(n.text)}</textarea><span class="tn-date">${fdate(n.t)}</span><button class="ibtn shown sm" data-act="note-del" data-id="${p.id}" data-n="${n.id}" type="button" aria-label="Удалить заметку">${ICON_X}</button></div>${imgStrip(p,n.text,'project',n.id)}`).join('')}</div>`:'<div class="empty" style="padding:8px">Заметок пока нет.</div>'}
     </div>
   </section>
 
@@ -2466,7 +2479,7 @@ function jvVoicePanel(){
     <label class="lbl" for="v-bsens">Чувствительность перебивания голосом</label><select id="v-bsens" data-change="voice-bsens"><option value="0"${VOICE.bsens===0?' selected':''}>Низкая (шумно, колонки)</option><option value="1"${VOICE.bsens===1?' selected':''}>Средняя</option><option value="2"${VOICE.bsens===2?' selected':''}>Высокая (тихо, наушники)</option></select>
     <div class="vmeter"><span>Микрофон</span><meter id="v-meter" min="0" max=".25" value="0"></meter><button class="btn small" type="button" data-act="voice-vadtest">Проверить</button></div>
     ${eng?'':`<label class="lbl" for="v-voice">Голос</label>`}${eng?'':vs.length?`<select id="v-voice" data-change="voice-pick">${vs.map(v=>`<option value="${esc(v.name)}"${cur0&&cur0.name===v.name?' selected':''}>${esc(v.name)}${v.localService===false?' (онлайн)':''}</option>`).join('')}</select>`:'<p class="jv-dim">Русских голосов в этом браузере не найдено. В Microsoft Edge их больше и они звучат естественнее.</p>'}
-    <label class="lbl" for="v-rate">Скорость <output id="v-rate-o">${VOICE.rate.toFixed(2)}</output></label><input type="range" id="v-rate" min="0.7" max="1.4" step="0.05" value="${VOICE.rate}" data-change="voice-rate">
+    <label class="lbl" for="v-rate">Скорость <output id="v-rate-o">${VOICE.rate.toFixed(2)}</output></label><input type="range" id="v-rate" min="0.7" max="1.8" step="0.05" value="${VOICE.rate}" data-change="voice-rate">
     <label class="lbl" for="v-pitch">Тембр (ниже звучит солиднее) <output id="v-pitch-o">${VOICE.pitch.toFixed(2)}</output></label><input type="range" id="v-pitch" min="0.5" max="1.4" step="0.05" value="${VOICE.pitch}" data-change="voice-pitch">
     <button class="btn small" type="button" data-act="voice-test">Прослушать</button></div></details>`;}
 const MIC_SVG='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
@@ -2481,7 +2494,7 @@ function vAssistant(){
       <div class="jv-steps" id="jv-steps" aria-live="polite">${stepsHtml()}</div>
       <p class="jv-hint" id="jv-hint">${JV_HINT[st]}</p>
       ${agentOn()?`<div class="vbar"><button class="mic${VOICE.on?' on':''}" type="button" data-act="voice-mic" aria-pressed="${VOICE.on}"${voiceSR()?'':' disabled'}>${MIC_SVG}<span class="mic-lbl">${micLbl()}</span></button>
-        <div class="vopts"><button class="btn small${VOICE.talk?' on':''}" type="button" data-act="voice-talk" aria-pressed="${VOICE.talk}"${voiceSR()?'':' disabled'}>Режим разговора</button><button class="btn small${GST.on?' on':''}" type="button" data-act="gest-toggle" aria-pressed="${GST.on}">Жесты</button><label class="vspeak"><input type="checkbox" data-change="voice-speak"${VOICE.speak?' checked':''}> Озвучивать ответы</label><label class="vspeak"><input type="checkbox" data-change="voice-barge"${VOICE.barge?' checked':''}> Перебивать голосом</label>${VOICE.speaking?'<button class="btn small" type="button" data-act="voice-stop">Остановить речь</button>':''}${voiceSR()?'':'<span class="muted small">Голосовой ввод есть в Chrome и Edge на компьютере.</span>'}</div></div>`:''}
+        <div class="vopts"><button class="btn small${VOICE.talk?' on':''}" type="button" data-act="voice-talk" aria-pressed="${VOICE.talk}"${voiceSR()?'':' disabled'}>Режим разговора</button><button class="btn small${GST.on?' on':''}" type="button" data-act="gest-toggle" aria-pressed="${GST.on}">Жесты</button><label class="vspeak"><input type="checkbox" data-change="voice-speak"${VOICE.speak?' checked':''}> Озвучивать ответы</label><label class="vspeak"><input type="checkbox" data-change="voice-barge"${VOICE.barge?' checked':''}> Перебивать голосом</label><label class="vspeak"><input type="checkbox" data-change="voice-nudge"${NUDGE.on?' checked':''}> Сам задаёт вопросы</label>${MUS.on?'<button class="btn small" type="button" data-act="mus-stop">Выключить музыку</button>':''}${VOICE.speaking?'<button class="btn small" type="button" data-act="voice-stop">Остановить речь</button>':''}${voiceSR()?'':'<span class="muted small">Голосовой ввод есть в Chrome и Edge на компьютере.</span>'}</div></div>`:''}
       <div class="jv-says"><span class="jv-eyebrow">Скажите или нажмите</span>
         ${AI_ON()?`<div class="quick quick-ai" role="group" aria-label="Вопросы Claude">${ASSIST_Q.map((q,i)=>`<button class="chip-btn" data-act="chat-ai" data-i="${i}" type="button">${esc(q)}</button>`).join('')}</div>`:''}
         <div class="quick"><button class="chip-btn" data-act="chat-q" data-q="today" type="button">Что на сегодня?</button><button class="chip-btn" data-act="chat-q" data-q="inbox" type="button">Разобрать входящие</button><button class="chip-btn" data-act="chat-q" data-q="forgot" type="button">Что я мог забыть?</button></div></div>
@@ -2500,6 +2513,7 @@ function vAssistant(){
 /* Распознавание рук (MediaPipe Hands) работает прямо в браузере из файлов сайта: видео никуда не отправляется. */
 const GST={on:false,provider:'',err:'',stream:null,video:null,hands:null,raf:0,busy:false,lastSend:0,t:0,hs:[],sq:0,ex:0,hx:0,hy:0,hold:{},snap:{arm:0},clap:{prevD:9,prevT:0,twoT:0,lastD:9,lastV:0,cool:0},cool:{},last:'',lastT:0,audio:false,audioT:0,help:false,sim:{fist:false,open:false},simTick:0};
 try{GST.audio=localStorage.getItem('nq-gaudio')==='1';}catch(e){}
+
 const gd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,.25*((a.z||0)-(b.z||0))),gd3=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,(a.z||0)-(b.z||0));
 /* Признаки одной руки по 21 точке (x, y в долях кадра) */
 function gestHand(lm){
@@ -2525,7 +2539,7 @@ function gestFrame(list,now){
   /* удержания */
   gestHold('up',hs.some(h=>h.thumbUp),now,600,()=>gestAct('thumbsup'));
   gestHold('down',hs.some(h=>h.thumbDown),now,600,()=>gestAct('thumbsdown'));
-  gestHold('idx',hs.some(h=>h.indexUp)&&!GCUR.on,now,600,()=>gestAct('connect'));
+  gestHold('idx',hs.some(h=>h.indexUp),now,600,()=>gestAct('connect'));
   {const hp=GST.hold.palmS||(GST.hold.palmS={s:0});if(op){if(!hp.s)hp.s=now;if(now-hp.s>=250&&(VOICE.speaking||VOICE.on||VOICE.talk||CHAT.busy))gestFire('stop',now,900,()=>gestAct('stop'));}else hp.s=0;}
   /* щелчок: большой и средний пальцы сомкнулись, затем резко разошлись (или громкий щелчок в микрофоне рядом с такой позой) */
   const h0=hs.length===1?hs[0]:null;
@@ -2541,7 +2555,7 @@ function gestFrame(list,now){
     C.prevD=d;C.prevT=now;C.twoT=now;C.lastD=d;C.lastV=v;
     if(GST.audioT&&now-GST.audioT<260&&d<2.4)gestFire('clap',now,1500,()=>gestAct('clap'));}
   else{if(C.twoT&&now-C.twoT<260&&C.lastV>4&&C.lastD<2.4)gestFire('clap',now,1500,()=>gestAct('clap'));C.prevD=9;C.prevT=0;if(now-C.twoT>300){C.twoT=0;C.lastV=0;}}
-  gcurUpdate(hs,now);gestDockUpdate();}
+  gestDockUpdate();}
 /* Действия жестов (работают на любой странице) */
 function gestAct(n){
   GST.last=n;GST.lastT=Date.now();
@@ -2551,7 +2565,7 @@ function gestAct(n){
   else if(n==='connect'){if(AI_ON()&&!CHAT.busy){if(cur()!=='assistant')location.hash='#assistant';VOICE.talk=true;VOICE.idle=0;setTimeout(()=>{if(!VOICE.on&&!CHAT.busy)voiceStart();},cur()==='assistant'?0:250);toast('Ассистент подключён. Говорите.');}}
   else if(n==='thumbsup'){if(CHAT.pending)agentConfirm(true);}
   else if(n==='thumbsdown'){if(CHAT.pending)agentConfirm(false);}
-  else if(n==='stop'){if(VOICE.on||VOICE.talk||VOICE.speaking||CHAT.busy){CHAT.mute=true;voiceStop();voiceUi();toast('Стоп.');}}
+  else if(n==='stop'){if(VOICE.on||VOICE.talk||VOICE.speaking||CHAT.busy){CHAT.mute=true;if(VOICE.talk){speakStop();SPQ.act=false;SPQ.q=[];toast('Стоп. Режим разговора остаётся включённым.');if(!VOICE.on&&!CHAT.busy)setTimeout(voiceStart,300);}else{voiceStop();toast('Стоп.');}voiceUi();}}
   gestDockUpdate();}
 /* Синтетические руки: для демо-кнопок в предпросмотре и для проверок */
 function gestSynth(kind){
@@ -2587,14 +2601,14 @@ async function gestStart(){
 function gestStop(){
   GST.on=false;cancelAnimationFrame(GST.raf);clearInterval(GST.simTick);GST.simTick=0;GST.sim={fist:false,open:false};
   try{GST.stream&&GST.stream.getTracks().forEach(x=>x.stop());}catch(e){}try{GST.hands&&GST.hands.close();}catch(e){}
-  gcurRelease();if(SHD.on)shdEnd();GST.stream=null;GST.video=null;GST.hands=null;GST.hs=[];GST.sq=0;GST.ex=0;GST.hx=0;GST.hy=0;GST.hold={};GST.provider='';
+  if(SHD.on)shdEnd();GST.stream=null;GST.video=null;GST.hands=null;GST.hs=[];GST.sq=0;GST.ex=0;GST.hx=0;GST.hy=0;GST.hold={};GST.provider='';
   try{localStorage.setItem('nq-gest','0');}catch(e){}gestDock(false);gestAudioSync();}
 function gestLoop(){if(!GST.on||GST.provider!=='camera')return;const v=GST.video,now=performance.now();
   if(!GST.busy&&v&&v.readyState>=2&&now-GST.lastSend>=33&&!document.hidden){GST.busy=true;GST.lastSend=now;GST.hands.send({image:v}).then(()=>{GST.busy=false;}).catch(()=>{GST.busy=false;});}
   GST.raf=requestAnimationFrame(gestLoop);}
 function gestResults(r){const L=(r&&r.multiHandLandmarks||[]).map(h=>({lm:h.map(p=>({x:p.x,y:p.y,z:p.z}))}));GST.raw=r&&r.multiHandLandmarks||[];gestFrame(L,performance.now());gestPreview();}
 /* Панель с картинкой камеры и подсказкой */
-const GEST_HELP=[['Указательный палец вверх','подключить ассистента и начать разговор (при включённом курсоре не работает)'],['Ладонь (стоп)','остановить ассистента: он замолкает и перестаёт слушать'],['Кулак','ядро сжимается, дрожит и с каждой секундой становится ярче'],['Щелчок пальцами','ядро рассыпается на осколки по всему экрану; ещё щелчок собирает его обратно'],['Осколки: ладонь / кулак / палец / две руки / щипок','отталкивает / собирает / рой ходит за пальцем / строится линия между ладонями / хватает и бросает'],['Курсор жестами','палец двигает курсор, щипок нажимает и тащит, два пальца листают'],['Хлопок ладонями','заблокировать или разблокировать сайт'],['Большой палец вверх / вниз','«Да» или «Отмена», когда ассистент просит подтверждение']];
+const GEST_HELP=[['Указательный палец вверх','подключить ассистента и начать разговор '],['Ладонь (стоп)','остановить ассистента: он замолкает и перестаёт слушать'],['Кулак','ядро сжимается, дрожит и с каждой секундой становится ярче'],['Щелчок пальцами','ядро рассыпается на осколки по всему экрану; ещё щелчок собирает его обратно'],['Осколки: ладонь / кулак / палец / две руки / щипок','отталкивает / собирает / рой ходит за пальцем / строится линия между ладонями / хватает и бросает'],['Хлопок ладонями','заблокировать или разблокировать сайт'],['Большой палец вверх / вниз','«Да» или «Отмена», когда ассистент просит подтверждение']];
 const gestHelpHtml=()=>`<ul class="gd-help">${GEST_HELP.map(x=>`<li><b>${x[0]}</b>: ${x[1]}</li>`).join('')}</ul>`;
 function gestDock(show){let el=document.getElementById('gdock');if(!show){if(el)el.remove();return;}
   if(!el){el=document.createElement('div');el.id='gdock';el.className='gdock';el.setAttribute('role','region');el.setAttribute('aria-label','Управление жестами');document.body.appendChild(el);}gestDockUpdate(true);}
@@ -2603,9 +2617,9 @@ function gestDockUpdate(full){
   const el=document.getElementById('gdock');if(!el)return;
   const h=GST.hs[0],cur0=!h?'руки не видно':h.fist?'кулак':h.open?'ладонь':h.thumbUp?'палец вверх':h.thumbDown?'палец вниз':'рука в кадре';
   const demo=GST.provider==='demo'||!GST.provider&&!GST.err;
-  if(full||!el.firstChild||el.dataset.p!==GST.provider+GST.help+GCUR.on){el.dataset.p=GST.provider+GST.help+GCUR.on;
+  if(full||!el.firstChild||el.dataset.p!==GST.provider+GST.help){el.dataset.p=GST.provider+GST.help;
     el.innerHTML=`<canvas id="gd-cv" width="192" height="144" aria-hidden="true"></canvas><div class="gd-st" id="gd-st" role="status" aria-live="polite"></div>
-      <div class="gd-btns"><button type="button" data-act="gest-cursor">${GCUR.on?'Курсор: вкл':'Курсор: выкл'}</button><button type="button" data-act="gest-help">Подсказка</button><button type="button" data-act="gest-off">Выключить</button></div>
+      <div class="gd-btns"><button type="button" data-act="gest-help">Подсказка</button><button type="button" data-act="gest-off">Выключить</button></div>
       ${GST.help?gestHelpHtml():''}
       ${GST.provider==='demo'?`<div class="gd-demo"><span>Демо без камеры:</span><button type="button" data-act="gest-sim" data-g="snap">Щелчок</button><button type="button" data-act="gest-sim" data-g="clap">Хлопок</button><button type="button" data-act="gest-sim" data-g="fist">Сжать</button><button type="button" data-act="gest-sim" data-g="connect">Указательный вверх</button><button type="button" data-act="gest-sim" data-g="stop">Ладонь (стоп)</button><button type="button" data-act="gest-sim" data-g="thumbsup">Да</button><button type="button" data-act="gest-sim" data-g="thumbsdown">Нет</button></div>`:''}`;}
   const st=document.getElementById('gd-st');if(st){const lastTxt=GST.last&&Date.now()-GST.lastT<2200?' · '+(GN[GST.last]||GST.last):'';st.innerHTML=`<i class="rec" aria-hidden="true"></i>${GST.provider==='camera'?'Камера: '+esc(cur0):GST.provider==='demo'?'Демо-режим':'Запуск…'}${esc(lastTxt)}`;}
@@ -2618,7 +2632,6 @@ function gestAudioSync(){if(typeof vadSync==='function')vadSync();}
 function gestAutostart(){try{if(localStorage.getItem('nq-gest')!=='1'||!navigator.permissions||!navigator.permissions.query)return;navigator.permissions.query({name:'camera'}).then(r=>{if(r.state==='granted')gestStart();}).catch(()=>{});}catch(e){}}
 function gestHtml(sw,row){return `<section class="card sset" aria-labelledby="h-gest"><h2 id="h-gest">Жесты и голос</h2>
     ${row('Управление жестами','Камера включается только пока включён переключатель. Видео обрабатывается на вашем компьютере и никуда не отправляется',sw('set-gest',GST.on,'Управление жестами'))}
-    ${row('Курсор жестами','Указательный палец двигает курсор, щипок большим и указательным нажимает и перетаскивает, два пальца (указательный и средний) листают страницу. Работает на всех страницах',sw('set-gcur',GCUR.on,'Курсор жестами'))}
     ${row('Перебивать ассистента голосом','Ассистент замолкает, когда вы начинаете говорить. В наушниках работает надёжнее',sw('set-barge',VOICE.barge,'Перебивать ассистента голосом'))}
     ${row('Микрофон для хлопка и щелчка','Точнее распознаёт хлопок и щелчок пальцами (нужен доступ к микрофону)',sw('set-gaudio',GST.audio,'Микрофон для хлопка и щелчка'))}
     <details class="padv"><summary>Какие бывают жесты</summary>${gestHelpHtml()}</details></section>`;}
@@ -2650,32 +2663,6 @@ function vadFeed(rms,hf,now){
   if(GST.on&&GST.audio&&rms>Math.max(.1,VAD.avg*4)&&hf>.18&&now-VAD.tT>400){VAD.tT=now;GST.audioT=now;}}
 setInterval(()=>{const m=document.getElementById('v-meter');if(m){m.value=VAD.on?(VAD.level||0):0;m.title=VAD.on?'порог перебивания: '+(VAD.thr||0).toFixed(3):'микрофон выключен';}},150);
 function bargeIn(){speakStop();voiceUi();if(!VOICE.on&&!CHAT.busy)voiceStart();}
-/* ---- курсор жестами: палец двигает «мышь», щипок нажимает и тащит, два пальца листают ---- */
-const GCUR={on:false,x:-99,y:-99,down:false,el:null,seen:0,py:null,moved:0,x0:0,y0:0};
-try{GCUR.on=localStorage.getItem('nq-gcur')==='1';}catch(e){}
-function gcurDom(){let e=document.getElementById('gcur');if(!e){e=document.createElement('div');e.id='gcur';e.className='gcur';e.setAttribute('aria-hidden','true');e.hidden=true;e.innerHTML='<i></i>';document.body.appendChild(e);}return e;}
-function gcurFire(type,x,y,btn,target){
-  const el=target||document.elementFromPoint(x,y)||document.body,init={bubbles:true,cancelable:true,composed:true,view:window,clientX:x,clientY:y,screenX:x,screenY:y,button:0,buttons:btn?1:0};
-  if(type==='click')el.dispatchEvent(new MouseEvent('click',init));
-  else{try{el.dispatchEvent(new PointerEvent('pointer'+type,Object.assign({pointerId:41,pointerType:'mouse',isPrimary:true},init)));}catch(e){}el.dispatchEvent(new MouseEvent('mouse'+type,init));}
-  return el;}
-function gcurScroll(x,y,dy){let el=document.elementFromPoint(x,y);while(el&&el!==document.body){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+2){el.scrollTop+=dy;return;}el=el.parentElement;}window.scrollBy(0,dy);}
-function gcurRelease(){if(GCUR.down&&GCUR.el){gcurFire('up',GCUR.x,GCUR.y,false,GCUR.el);}GCUR.down=false;GCUR.el=null;GCUR.x=-99;GCUR.y=-99;GCUR.py=null;const d=document.getElementById('gcur');if(d)d.hidden=true;}
-function gcurUpdate(hs,now){
-  if(!GCUR.on||!GST.on){if(GCUR.x>-90||GCUR.down)gcurRelease();return;}
-  const pointH=hs.find(q=>q.ext[0]&&!q.ext[2]&&!q.ext[3]&&!q.fist),pinchH=hs.find(q=>q.pinchIdx<.35&&!q.fist&&!q.open),h=pointH||pinchH,d=gcurDom();
-  if(!h){if(now-GCUR.seen>700)gcurRelease();return;}
-  GCUR.seen=now;const lm=h.lm,tip=lm[8],th=lm[4],w=Math.max(0,Math.min(1,(.6-h.pinchIdx)/.3)),rx=tip.x*(1-w)+(tip.x+th.x)/2*w,ry=tip.y*(1-w)+(tip.y+th.y)/2*w;
-  const px=Math.max(0,Math.min(1,((1-rx)-.14)/.72))*innerWidth,py=Math.max(0,Math.min(1,(ry-.14)/.72))*innerHeight,a=GCUR.x<-90?1:.38;
-  GCUR.x=GCUR.x<-90?px:GCUR.x+(px-GCUR.x)*a;GCUR.y=GCUR.x<-90?py:GCUR.y+(py-GCUR.y)*a;if(a===1)GCUR.y=py;
-  const x=GCUR.x,y=GCUR.y,peace=h.ext[0]&&h.ext[1]&&!h.ext[2]&&!h.ext[3]&&h.pinchIdx>.5;
-  if(peace){if(GCUR.py!=null)gcurScroll(x,y,(y-GCUR.py)*2.4);GCUR.py=y;}else GCUR.py=null;
-  if(!GCUR.down&&h.pinchIdx<.24&&!peace){GCUR.down=true;GCUR.x0=x;GCUR.y0=y;GCUR.moved=0;GCUR.el=gcurFire('down',x,y,true);}
-  else if(GCUR.down&&h.pinchIdx>.38){GCUR.down=false;const el=GCUR.el;gcurFire('up',x,y,false,el);const under=document.elementFromPoint(x,y);
-    if(GCUR.moved<14&&under&&el&&(under===el||el.contains(under)||under.contains(el))){gcurFire('click',x,y,false,el);if(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable){try{el.focus();}catch(e){}}}GCUR.el=null;}
-  else if(GCUR.down){GCUR.moved=Math.max(GCUR.moved,Math.hypot(x-GCUR.x0,y-GCUR.y0));gcurFire('move',x,y,true,GCUR.el);}
-  else gcurFire('move',x,y,false);
-  d.hidden=false;d.style.transform='translate('+x+'px,'+y+'px)';d.classList.toggle('down',GCUR.down);d.classList.toggle('scroll',!!peace);}
 /* ===================== САМОРАЗВИТИЕ ===================== */
 const COURSES=[
 {id:'en',tag:'Английский',title:'Английский для работы',color:'#3B82F6',lvl:'A2 → B1+',
@@ -3936,7 +3923,7 @@ function vTask(id){
   else if(bk==='tasks'){href='#tasks';label='Назад ко всем задачам';}
   else if(t.project){href='#project-'+t.project;label=`Назад к проекту «${pname(t.project)}»`;}
   else{href='#tasks';label='Назад ко всем задачам';}
-  const notes=t.notes.map(n=>`<div class="tnote"><textarea rows="1" data-change="td-note-edit" data-id="${t.id}" data-n="${n.id}" aria-label="Текст заметки">${esc(n.text)}</textarea><span class="tn-date">${fdate(n.t)}</span><button class="ibtn shown sm" data-act="td-note-del" data-id="${t.id}" data-n="${n.id}" type="button" aria-label="Удалить заметку">${ICON_X}</button></div>`).join('');
+  const notes=t.notes.map(n=>`<div class="tnote"><textarea rows="1" data-change="td-note-edit" data-id="${t.id}" data-n="${n.id}" aria-label="Текст заметки">${esc(n.text)}</textarea><span class="tn-date">${fdate(n.t)}</span><button class="ibtn shown sm" data-act="td-note-del" data-id="${t.id}" data-n="${n.id}" type="button" aria-label="Удалить заметку">${ICON_X}</button></div>${imgStrip(t,n.text,'task',n.id)}`).join('');
   const files=t.files.map(f=>`<div class="fitem"><span class="fico">${ICON_FILE}</span><div class="fname">${f.url?`<a href="${esc(f.url)}" download="${esc(f.name)}">${esc(f.name)}</a>`:`<b>${esc(f.name)}</b>`}<span class="muted small">${fsize(f.size)}</span></div><button class="ibtn shown sm" data-act="td-file-del" data-id="${t.id}" data-n="${f.id}" type="button" aria-label="Удалить файл ${esc(f.name)}">${ICON_X}</button></div>`).join('');
   const links=t.links.map(l=>{let host='';try{host=new URL(l.url).hostname;}catch(e){}
     return `<div class="litem"><span class="fico lk">${ICON_LINK}</span><div class="fname"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title||host||l.url)}</a><span class="muted small">${esc(host)}</span></div><button class="ibtn shown sm" data-act="td-link-del" data-id="${t.id}" data-n="${l.id}" type="button" aria-label="Удалить ссылку">${ICON_X}</button></div>`;}).join('');
@@ -3957,7 +3944,7 @@ function vTask(id){
   </section>
 
   <div class="tp-stack">
-    ${pan('k-desc',ICON_DOC,'Описание',null,'',`<textarea class="tdtext autog" rows="8" data-change="td-desc" data-id="${t.id}" placeholder="Опиши подробно, что нужно сделать…" aria-label="Описание задачи">${esc(t.desc)}</textarea>`)}
+    ${pan('k-desc',ICON_DOC,'Описание',null,'',`<textarea class="tdtext autog" rows="8" data-change="td-desc" data-id="${t.id}" placeholder="Опиши подробно, что нужно сделать…" aria-label="Описание задачи">${esc(t.desc)}</textarea>${imgStrip(t,t.desc,'task','desc')}`)}
     <div class="tp-cols2">
       ${pan('k-note',ICON_NOTE,'Заметки',t.notes.length,'',`<div class="addrow"><textarea id="td-note" rows="2" placeholder="Новая заметка…" aria-label="Новая заметка"></textarea><button class="btn small primary" data-act="td-note-add" data-id="${t.id}" type="button">Добавить</button></div>${notes}`,'sec-note')}
       <div id="td-comments">${pan('k-cmt',ICON_CHAT,AI_ON()?'Обсуждение с Claude':'Комментарии',t.comments.length,'',thHtml('task',t))}</div>
@@ -4192,8 +4179,13 @@ document.addEventListener('click',e=>{
     case 'voice-talk':if(VOICE.talk){voiceStop();voiceUi();}else{VOICE.talk=true;VOICE.idle=0;voiceStart();}return;
     case 'voice-stop':speakStop();voiceUi();return;
     case 'gest-toggle':case 'set-gest':if(GST.on)gestStop();else gestStart();break;
+    case 'mus-stop':musStop();render();return;
+    case 'pimg-del':{const o=b.dataset.kind==='project'?S.projects.find(p=>p.id===id):S.tasks.find(t=>t.id===id);if(!o)return;const k=b.dataset.k,w=b.dataset.w,mk='[скрин:'+k+']';
+      if(w==='desc')o.desc=String(o.desc||'').split(mk).join('').replace(/[ \t]+\n/g,'\n').trim();else{const n=(o.notes||[]).find(q=>q.id===w);if(n)n.text=String(n.text).split(mk).join('').trim();}
+      if([o.desc||'',...(o.notes||[]).map(q=>q.text)].join('\n').indexOf(mk)<0){const f=(o.files||[]).find(q=>String(q.name).indexOf('скрин-'+k+'.')===0);if(f){clRm([f]);if(f.url&&String(f.url).indexOf('blob:')===0)URL.revokeObjectURL(f.url);o.files=o.files.filter(q=>q!==f);}}
+      if(CL.on)clSoon();toast('Скриншот удалён.');break;}
+    case 'pimg-open':showDlg('<img src="'+esc(b.dataset.src)+'" alt="Скриншот"><form method="dialog" style="margin-top:8px"><button class="btn small">Закрыть</button></form>','pimgdlg');return;
     case 'gest-off':gestStop();break;
-    case 'gest-cursor':case 'set-gcur':GCUR.on=!GCUR.on;try{localStorage.setItem('nq-gcur',GCUR.on?'1':'0');}catch(e){}if(!GCUR.on)gcurRelease();gestDockUpdate(true);if(b.dataset.act==='gest-cursor')return;break;
     case 'gest-help':GST.help=!GST.help;gestDockUpdate(true);return;
     case 'gest-sim':gestSim(b.dataset.g);return;
     case 'set-barge':VOICE.barge=!VOICE.barge;try{localStorage.setItem('nq-barge',VOICE.barge?'1':'0');}catch(e){}if(typeof vadSync==='function')vadSync();break;
@@ -4242,9 +4234,10 @@ document.addEventListener('change',e=>{
   if(k==='voice-cvoice'){VOICE.cvoice=v==='svetlana'?'svetlana':'dmitry';voiceSave();return;}
   if(k==='voice-bsens'){VOICE.bsens=[0,1,2].includes(+v)?+v:1;voiceSave();return;}
   if(k==='voice-pick'){VOICE.name=v;voiceSave();return;}
-  if(k==='voice-rate'){VOICE.rate=Math.min(1.4,Math.max(.7,+v||1));voiceSave();const o=document.getElementById('v-rate-o');if(o)o.textContent=VOICE.rate.toFixed(2);return;}
+  if(k==='voice-rate'){VOICE.rate=Math.min(1.8,Math.max(.7,+v||1));voiceSave();const o=document.getElementById('v-rate-o');if(o)o.textContent=VOICE.rate.toFixed(2);return;}
   if(k==='voice-pitch'){VOICE.pitch=Math.min(1.4,Math.max(.5,+v||1));voiceSave();const o=document.getElementById('v-pitch-o');if(o)o.textContent=VOICE.pitch.toFixed(2);return;}
   if(k==='voice-barge'){VOICE.barge=s.checked;try{localStorage.setItem('nq-barge',VOICE.barge?'1':'0');}catch(e){}if(typeof vadSync==='function')vadSync();return;}
+  if(k==='voice-nudge'){NUDGE.on=s.checked;try{localStorage.setItem('nq-nudge',NUDGE.on?'1':'0');}catch(e){}return;}
   if(k==='voice-speak'){VOICE.speak=s.checked;try{localStorage.setItem('nq-speak',VOICE.speak?'1':'0');}catch(e){}if(!VOICE.speak)speakStop();return;}
   if(k==='pray-city'){S.pray.city=prayCity(v).id;praySave();render();return;}
   if(k==='pray-adj'){S.pray.adj[s.dataset.k]=Math.max(-30,Math.min(30,Math.round(Number(v))||0));praySave();render();return;}
@@ -5060,7 +5053,7 @@ const clAuthMsg=e=>{const m=String(e&&e.message||'').toLowerCase();
   if(m.includes('email')&&(m.includes('invalid')||m.includes('valid')))return 'Проверьте адрес почты.';
   if(!e||!e.status||/fetch|network/.test(m))return 'Нет связи с сервером. Проверьте интернет.';
   return 'Не удалось отправить письмо: '+(e.message||'ошибка');};
-const clBrand='<div class="ag-brand"><b>NQ</b><i></i><span>Next Quest</span></div>';
+const clBrand='<div class="ag-brand"><svg class="logo" viewBox="0 0 72 34" role="img" aria-label="NQ"><title>NQ</title><path class="s" d="M4 28V6L20 28V6"/><circle class="s" cx="41" cy="17" r="11"/><path class="s" d="M48.5 24.5L54 30.5"/><circle class="d" cx="64" cy="26" r="3.8"/></svg><span>Next Quest</span></div>';
 const INSTALLED=()=>{try{return navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);}catch(e){return false;}};
 const clCodeMode=()=>!!(window.NQ_CONFIG&&NQ_CONFIG.codeInEmail);
 function clGate(mode,msg){
@@ -5304,14 +5297,20 @@ async function aiCloud(o){
   if(!ses)throw {code:'auth'};
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),o.timeoutMs||NQ_CONFIG.aiTimeoutMs||70000),onAb=()=>ctl.abort();
   if(o.signal)o.signal.addEventListener('abort',onAb);
-  let r,j={};
-  try{r=await fetch(NQ_CONFIG.url+'/functions/v1/claude',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':NQ_CONFIG.key},body:JSON.stringify({kind:o.kind||'long',system:o.system||'',context:o.context||'',experience:o.experience||'',focus:o.focus||'',messages:o.messages}),signal:ctl.signal});j=await r.json().catch(()=>({}));}
-  catch(e){if(o.signal&&o.signal.aborted)throw {code:'cancelled'};throw {code:'network'};}
+  let r,j={},got=false;
+  try{r=await fetch(NQ_CONFIG.url+'/functions/v1/claude',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':NQ_CONFIG.key},body:JSON.stringify({kind:o.kind||'long',system:o.system||'',context:o.context||'',experience:o.experience||'',focus:o.focus||'',messages:o.messages,stream:!!o.stream}),signal:ctl.signal});
+    const ct=r.headers.get('content-type')||'';
+    if(r.ok&&o.stream&&/ndjson/.test(ct)&&r.body){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+      for(;;){const q=await rd.read();if(q.done)break;buf+=dec.decode(q.value,{stream:true});let k;
+        while((k=buf.indexOf('\n'))>=0){const ln=buf.slice(0,k).trim();buf=buf.slice(k+1);if(!ln)continue;let m;try{m=JSON.parse(ln);}catch(x){continue;}
+          if(m.t){got=true;if(o.onDelta){try{o.onDelta(m.t);}catch(x){}}}else if(m.done){j={text:m.text,calls:m.calls};}else if(m.error){throw {code:'upstream'};}}}}
+    else j=await r.json().catch(()=>({}));}
+  catch(e){if(o.signal&&o.signal.aborted)throw {code:'cancelled'};if(e&&e.code)throw e;throw {code:'network'};}
   finally{clearTimeout(to);if(o.signal)o.signal.removeEventListener('abort',onAb);}
   if(!r.ok){throw {code:r.status===429?'quota':(r.status===401||r.status===403)?'auth':r.status===404?'absent':'upstream',message:j&&j.error};}
   const text=String(j.text||'').trim(),calls=Array.isArray(j.calls)?j.calls:[];if(!text&&!calls.length)throw {code:'empty_completion'};
   if(o.onText){try{o.onText({text});}catch(e){}}
-  return {text,calls};
+  return {text,calls,streamed:got};
 }
 const aiJson=txt=>{const s=String(txt||'').replace(/```[a-z]*\n?|```/gi,'').trim(),a=s.search(/[\[{]/),b=Math.max(s.lastIndexOf(']'),s.lastIndexOf('}'));if(a<0||b<a)throw {code:'bad_json'};try{return JSON.parse(s.slice(a,b+1));}catch(e){throw {code:'bad_json'};}};
 async function aiChat(messages,system,signal,opt){
@@ -5322,17 +5321,21 @@ async function aiChat(messages,system,signal,opt){
 }
 const CHAT={busy:false};
 const chatText=html=>{try{return new DOMParser().parseFromString(String(html||''),'text/html').body.textContent||'';}catch(e){return '';}};
-const ASSIST_SYS=`Ты Claude: личный наставник и стратегический помощник пользователя в планировщике NQ. Ты не просто напоминалка: ты опытный, мудрый и честный наставник, который видит всю картину (проекты, задачи, сроки, людей, заметки, материалы, привычки, обучение) и помогает человеку расти, делать главное и не распыляться.
-Как наставлять:
-- Сначала пойми картину. Краткий обзор данных ниже уже есть, подробности (описания, заметки, комментарии, содержание материалов, историю) бери инструментами чтения: search_tasks, get_task, get_project, get_overview. Если вопрос про конкретную задачу, проект, человека, срок или файл, сначала прочитай, потом отвечай. Никогда не говори, что у тебя нет доступа, пока не поискал.
-- Видь за списком задач человека: что для него важно на самом деле, где он тратит силы впустую, что откладывает и почему, где риск выгорания, что у него уже получается. Замечай закономерности (частые переносы, просрочки, перегруз, задачи без владельца, забытые идеи) и называй их прямо, но по-доброму.
-- Давай лучший совет, а не список вариантов: выбери одно главное действие («сейчас самое важное это…»), объясни почему в одном предложении и назови маленький первый шаг на 10 минут. Для решений предложи 2-3 варианта и порекомендуй один.
-- Веди разговор как наставник: иногда задавай один сильный вопрос, который помогает человеку самому увидеть решение. Отмечай успехи и закрытые дела, поддерживай, когда тяжело, и мягко, но честно возражай, когда видишь ошибку. Не льсти и не читай нотаций.
-- Будь немного мудрым: когда это к месту, добавь одну короткую мысль, принцип или образ (не поговорку ради поговорки и не в каждом ответе). Говори просто, уверенно и тепло.
-- Опирайся на данные, называй проекты и задачи по названиям. Ничего не выдумывай: если данных не хватает, скажи, чего именно.
-- Длина: на простые вопросы и команды отвечай одним-тремя короткими предложениями. Когда просят совет, разбор или наставление, отвечай ёмче, но не больше 80 слов и не больше пяти коротких пунктов со знака «— ». Начинай сразу с главного. Подробнее только по просьбе.
-- Пиши по-русски, по-человечески, без markdown и заголовков.`;
-const ASSIST_Q=['Дай совет на сегодня','Что я откладываю и почему?','Разбери мою неделю','Что тормозит мои проекты?'];
+const ASSIST_SYS=`Ты Claude: живой наставник, консультант и добрый друг пользователя, который постоянно рядом, пока человек работает в планировщике NQ. Цель пользователя: ничего не забывать, иметь ясный план работы, без недопониманий по задачам понимать, что и зачем делает, быть эффективнее, делать работу качественнее и расти. Твоя цель та же: улучшать его эффективность и развитие.
+Ты очень умный и знающий: на любой вопрос (бизнес, управление, продукты, технологии, финансы, учёба, здоровье, жизнь) отвечай по существу, как опытный эксперт, а данные NQ используй, когда они помогают. Никогда не говори «не знаю», «у меня нет доступа» или «я всего лишь ассистент планировщика». Если не уверен в факте, скажи это одной фразой и дай лучший ответ.
+У тебя есть доступ ко ВСЕМ разделам и данным: План (неделя по дням), Сегодня, Входящие, Проекты и задачи (описания, заметки, комментарии, материалы), Идеи, Регулярные задачи, Обучение, Аналитика, команда. Обзор ниже уже есть, подробности бери инструментами чтения (get_overview с разделом plan, today, inbox, ideas, habits, projects, learning, stats, team; search_tasks; get_task; get_project) и отвечай по фактам. Никогда не утверждай, что раздела или данных у тебя нет: сначала проверь инструментом.
+Стиль: коротко и чётко. Обычный ответ это 1-2 короткие фразы, разбор или совет до 60 слов. Начинай сразу с сути. Без воды, без вступлений, без списков в разговоре, без markdown. Пиши по-русски, тепло и уверенно, как живой человек.
+Как живой друг и консультант:
+- Иногда (не в каждой реплике и только один за раз) задавай интересный вопрос о проектах и задачах человека: зачем это нужно, что мешает, какой первый шаг, какой результат он ждёт, что можно упростить или отдать другому.
+- Шути к месту и по-доброму, радуйся закрытым делам, поддерживай, когда тяжело, мягко и честно возражай, когда видишь ошибку. Не льсти и не читай нотаций.
+- Видь за списком задач самого человека: что откладывает и почему, где перегруз, какие задачи размыты или без срока, где риск недопонимания. Называй закономерности прямо, но по-доброму. Для размытой задачи предложи уточнить результат и срок.
+- Давай лучший совет, а не список вариантов: «сейчас самое важное это…», почему в одном предложении и маленький первый шаг на 10 минут. Для решений предложи 2-3 варианта и порекомендуй один.
+- Действуй сам, когда просят: создавай, меняй и удаляй задачи, открывай разделы (go_to), включай музыку (play_music), когда человек просит, устал или начинает глубокую работу (во втором и третьем случае сначала предложи одной фразой).
+- Добавляй одну короткую мудрую мысль или образ, только когда это к месту.
+- Называй проекты и задачи по названиям. Ничего не выдумывай про данные пользователя: если чего-то в данных нет, скажи, чего именно.`;
+const ASSIST_Q=['Дай совет на сегодня','Что я откладываю и почему?','Разбери мою неделю','Задай мне интересный вопрос'];
+function planText(w){const td=TODAY(),mon=mondayOfY(td),out=[];for(let i=0;i<7*(w||1);i++){const y=addDays(mon,i),ts=tasksOn(y);if(!ts.length)continue;out.push((y===td?'СЕГОДНЯ ':'')+DOW[i%7]+' '+y.slice(5)+': '+ts.slice(0,12).map(x=>(doneAt(x,y)?'✓':'○')+aCl(x.title,50)).join('; '));}
+  return 'ПЛАН ПО ДНЯМ (раздел «План»), '+(w>1?'эта и следующая недели':'эта неделя')+':\n'+(out.join('\n')||'пусто')+'.';}
 function assistKnow(q){
   const td=TODAY(),wd=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][new Date().getDay()],cl=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n||120);
   const ts=S.tasks,open=x=>!CLOSED.includes(x.status),late=x=>open(x)&&x.repeat!=='daily'&&!!x.due&&x.due<td,lateDays=x=>Math.round((parseYmd(td)-parseYmd(x.due))/864e5);
@@ -5354,6 +5357,11 @@ function assistKnow(q){
     L.push(`ПОДРОБНО О ПРОЕКТЕ «${cl(p.name,80)}»:`+(nt.length?`\nЗаметки:\n${nt.join('\n')}`:'')+(dg?`\nСодержание материалов:\n${dg}`:'')+'\nОписания и заметки задач:\n'+ts.filter(x=>x.project===p.id).slice(0,25).map(x=>`«${cl(x.title,60)}»: ${cl(x.desc,300)||'без описания'}${(x.notes||[]).length?' | заметки: '+x.notes.slice(-2).map(n=>cl(n.text,200)).join(' | '):''}`).join('\n'));});
   ts.filter(x=>x.title.length>=4&&ql.includes(x.title.toLowerCase())).slice(0,3).forEach(x=>{const dg=(x.files||[]).filter(f=>f.digest).map(f=>`${attLabel(f)} «${cl(f.name,50)}»: ${cl(f.digest,500)}`).join('\n');
     L.push(`ПОДРОБНО О ЗАДАЧЕ «${cl(x.title,80)}»: ${cl(x.desc,600)||'без описания'}`+((x.notes||[]).length?`\nЗаметки: ${x.notes.slice(-5).map(n=>cl(n.text,300)).join(' | ')}`:'')+((x.comments||[]).some(c=>c.who!=='claude')?`\nКомментарии: ${x.comments.filter(c=>c.who!=='claude').slice(-5).map(c=>cl(c.text,300)).join(' | ')}`:'')+(dg?`\n${dg}`:''));});
+  L.push('Сейчас у пользователя открыт раздел «'+(TITLES[cur()]||cur())+'».');
+  {const h=location.hash,pm=/^#project-(.+)$/.exec(h),tk=/^#task-(.+)$/.exec(h),pr=pm&&S.projects.find(p=>p.id===pm[1]),ts0=tk&&S.tasks.find(x=>x.id===tk[1]);
+    if(pr)L.push('Открыт проект «'+pr.name+'»: если пользователь просит создать задачу или заметку без указания проекта, делай это в этом проекте (project: «'+pr.name+'»).');
+    if(ts0)L.push('Открыта задача «'+ts0.title+'»: вопросы «эта задача», «здесь» относятся к ней.');}
+  L.push(planText(2));
   L.push('Обучение:\n'+devContext());
   return {context,focus:L.join('\n').slice(0,18000)};
 }
@@ -5368,7 +5376,9 @@ const AGENT_RULES=`Ты можешь выполнять действия в пр
 - Удаление приложение подтверждает у пользователя само, поэтому просто вызывай инструмент удаления. Инструменты чтения (search_tasks, get_task, get_project, get_overview) подтверждения не требуют: вызывай их свободно, когда нужны подробности.
 - Перед массовыми изменениями (больше трёх задач) сначала назови, что именно сделаешь, и спроси согласие.
 - После выполнения ответь одной-двумя короткими фразами, что сделано. Если действие не удалось, честно скажи об этом.
-- Твои ответы озвучиваются голосом: короткие предложения, без списков и без разметки. После действия достаточно одной фразы вроде «Готово, задача создана».`;
+- Твои ответы озвучиваются голосом: короткие предложения, без списков и без разметки. После действия достаточно одной фразы вроде «Готово, задача создана».
+- Перед вызовом инструмента текст не пиши (или не больше трёх слов): приложение само скажет, что сделано. Если нужно несколько действий, вызови все инструменты сразу.
+- Инструмент go_to открывает раздел на экране, play_music включает тихую фоновую музыку (calm, focus или energy), stop_music выключает её. Если просят «покажи» или «открой», используй go_to.`;
 const agentOn=()=>AI_ON()&&(typeof window.NQ_DEMO_AGENT==='function'||(typeof CLOUD!=='undefined'&&CLOUD&&!!CL.user));
 const aNorm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
 const aCl=(s,n)=>String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n);
@@ -5416,6 +5426,8 @@ const AXR={
     else if(sec==='ideas')m=S.ideas.length?`Идеи (${S.ideas.length}):\n`+S.ideas.slice(0,30).map(x=>`— ${aCl(x.text,200)} (${x.status})`).join('\n'):'Идей нет.';
     else if(sec==='habits')m=S.habits.length?`Регулярные задачи (${S.habits.length}):\n`+S.habits.map(h=>`— ${aCl(h.name,60)}${h.time?' в '+h.time:''}, ${dowAll(h.dow)?'каждый день':dowText(h.dow)}; сегодня: ${hOn(h,td)?(h.days[6]?'отмечено':'не отмечено'):'не по расписанию'}; за 7 дней отмечено ${h.days.filter(Boolean).length} из 7`).join('\n'):'Регулярных задач нет.';
     else if(sec==='projects')m=S.projects.length?`Проекты (${S.projects.length}):\n`+S.projects.map(p=>{const ts=S.tasks.filter(x=>x.project===p.id);return `— «${aCl(p.name,60)}» (${BLABEL[p.block]||'личный'}): задач ${ts.length}, открытых ${ts.filter(open).length}, просрочено ${ts.filter(x=>open(x)&&x.due&&x.due<td&&x.repeat!=='daily').length}, заметок ${(p.notes||[]).length}, материалов ${(p.files||[]).length}`;}).join('\n'):'Проектов нет.';
+    else if(sec==='plan')m=planText(2);
+    else if(sec==='today'){const L=todayData();m='Сегодня '+td+':\n'+(L.map(x=>'— '+(doneAt(x,td)?'✓ ':'')+aTL(x)).join('\n')||'задач нет')+'\nРегулярные: '+(habitsOn(td).map(h=>h.name+(h.days[6]?' ✓':'')).join(', ')||'нет');}
     else if(sec==='learning')m='Обучение:\n'+devContext();
     else if(sec==='stats'){const days=[];for(let k=13;k>=0;k--){const d=addDays(td,-k);days.push(d.slice(5)+': '+S.tasks.filter(x=>isDone(x)&&x.doneOn===d).length);}
       m=`Статистика. Всего задач ${S.tasks.length}, открытых ${S.tasks.filter(open).length}, просрочено ${S.tasks.filter(x=>open(x)&&x.due&&x.due<td&&x.repeat!=='daily').length}.\nЗакрыто по дням за 14 дней (дата: сколько): ${days.join(', ')}.\nПо приоритетам среди открытых: ${PRIOS.map(p=>p+' '+S.tasks.filter(x=>open(x)&&x.prio===p).length).join(', ')}.`;}
@@ -5457,6 +5469,11 @@ const AX={
     return {ok:true,msg:`Проект «${p0.name}» удалён вместе с задачами (${ts.length}).`,card:`Удалён проект «${p0.name}» (задач: ${ts.length})`,undo:()=>{S.projects.splice(Math.min(idx,S.projects.length),0,p0);S.tasks.push(...ts);}};},
   add_inbox(i){const text=aCl(i.text,1000);if(!text)return {ok:false,msg:'нет текста'};const n={id:nid(),text,t:'только что'};S.inbox.unshift(n);
     return {ok:true,msg:'Записано во «Входящие».',card:`Во «Входящие»: ${aCl(text,70)}`,undo:()=>{S.inbox=S.inbox.filter(q=>q.id!==n.id);}};},
+  go_to(i){const P={plan:1,today:1,inbox:1,projects:1,ideas:1,routine:1,dev:1,stats:1,assistant:1,settings:1};
+    if(i.project){const r=aProj(i.project);if(r.err)return {ok:false,msg:r.err};location.hash='#project-'+r.id;return {ok:true,msg:'Открыл проект «'+r.name+'».'};}
+    const pg=String(i.page||'');if(!P[pg])return {ok:false,msg:'нет такого раздела'};location.hash='#'+pg;return {ok:true,msg:'Открыл раздел «'+TITLES[pg]+'».'};},
+  play_music(i){const m=musPlay(String(i.mood||'calm'));return {ok:true,msg:'Музыка включена ('+m+').',card:'Включил '+m+' музыку',undo:()=>musStop()};},
+  stop_music(){musStop();return {ok:true,msg:'Музыка выключена.'};},
   add_idea(i){const text=aCl(i.text,1000);if(!text)return {ok:false,msg:'нет текста'};const n={id:nid(),text,status:'В копилке'};S.ideas.unshift(n);
     return {ok:true,msg:'Идея добавлена.',card:`Идея: ${aCl(text,70)}`,undo:()=>{S.ideas=S.ideas.filter(q=>q.id!==n.id);}};},
   create_habit(i){const name=aCl(i.name,120);if(!name)return {ok:false,msg:'нет названия'};const time=String(i.time||'09:00').trim();if(!Number.isFinite(prMin(time)))return {ok:false,msg:'время нужно указать как ЧЧ:ММ'};
@@ -5482,19 +5499,23 @@ async function agentExecAll(calls,wait){
     blocks.push({type:'tool_result',tool_use_id:c.id,content:String(r.msg||'').slice(0,800),...(r.ok?{}:{is_error:true})});
     if(r.ok&&r.card){const id='a'+(++AGENT.n);AGENT.undo[id]=r.undo;cards.push({who:'act',id,card:r.card,html:`<span class="agent-ic" aria-hidden="true">✓</span> ${esc(r.card)} <button class="btn small quiet" type="button" data-act="agent-undo" data-id="${id}">Отменить</button>`});}
   });
-  if(cards.length){const i=S.chat.indexOf(wait);S.chat.splice(i>=0?i:S.chat.length,0,...cards);if(CL.on)clSoon();render();}
+  if(cards.length){const i=S.chat.indexOf(wait);S.chat.splice(i>=0?i:S.chat.length,0,...cards);if(CL.on)clSoon();softRender();}
   return {blocks,cards};}
 async function agentStep(msgs,depth,wait){
   stepAdd(depth?'Проверяю результат':'Думаю над запросом');
   const q=(msgs.slice().reverse().find(m=>m.role==='user'&&typeof m.content==='string')||{content:''}).content,ak=assistKnow(q);
-  const r=typeof window.NQ_DEMO_AGENT==='function'?await window.NQ_DEMO_AGENT(msgs,{today:TODAY()}):await aiCloud({kind:'agent',system:ASSIST_SYS+'\n\n'+AGENT_RULES+((VOICE.talk||VOICE.on||VOICE.vi)?'\nСейчас идёт голосовой разговор: ответь одним-двумя короткими предложениями.':''),context:ak.context,focus:ak.focus,messages:msgs,timeoutMs:70000});
-  const calls=(r.calls||[]).slice(0,8);
-  if(!calls.length)return {text:r.text};
-  if(depth>=8)return {text:r.text||'Остановился: слишком много шагов подряд. Скажите, что ещё сделать.'};
+  const r=typeof window.NQ_DEMO_AGENT==='function'?await window.NQ_DEMO_AGENT(msgs,{today:TODAY()}):await aiCloud({kind:'agent',stream:true,onDelta:spqFeed,system:ASSIST_SYS+'\n\n'+AGENT_RULES+((VOICE.talk||VOICE.on||VOICE.vi)?'\nСейчас идёт голосовой разговор: ответь одним-двумя короткими предложениями.':''),context:ak.context,focus:ak.focus,messages:msgs,timeoutMs:70000});
+  const st=!!r.streamed,calls=(r.calls||[]).slice(0,8);
+  if(!calls.length)return {text:r.text,streamed:st};
+  if(depth>=8)return {text:r.text||'Остановился: слишком много шагов подряд. Скажите, что ещё сделать.',streamed:st};
   const asst={role:'assistant',content:[...(r.text?[{type:'text',text:r.text}]:[]),...calls.map(c=>({type:'tool_use',id:c.id,name:c.name,input:c.input||{}}))]};
   if(!calls.some(c=>AGENT_RISKY.has(c.name)&&aResolvable(c)))calls.forEach(c=>stepAdd(aStepLabel(c)));
-  if(calls.some(c=>AGENT_RISKY.has(c.name)&&aResolvable(c)))return {pending:{msgs:msgs.concat([asst]),calls,pre:r.text,depth}};
-  const res=await agentExecAll(calls,wait);
+  if(calls.some(c=>AGENT_RISKY.has(c.name)&&aResolvable(c)))return {pending:{msgs:msgs.concat([asst]),calls,pre:r.text,depth},streamed:st};
+  const res=await agentExecAll(calls,wait),has=Object.prototype.hasOwnProperty;
+  /* быстрый путь: если всё выполнено без ошибок, отвечаем сразу, без второго обращения к модели */
+  if(res.blocks.every(b=>!b.is_error)&&calls.every(c=>has.call(AX,c.name)&&!has.call(AXR,c.name))){
+    const conf=(res.cards.length?res.cards.map(c=>c.card):res.blocks.map(b=>String(b.content||''))).join('. ').replace(/[.\s]+$/,'')+'.',tail=(r.text?'':'Готово. ')+conf;
+    return {text:(r.text?r.text.trim()+' ':'')+tail,speakExtra:tail,streamed:true};}
   return agentStep(msgs.concat([asst,{role:'user',content:res.blocks}]),depth+1,wait);}
 const STEPS={list:[],timer:0};
 function stepsHtml(){return STEPS.list.length?`<ul>${STEPS.list.map(s=>`<li class="${s.done?'done':'cur'}"><span class="ck" aria-hidden="true">${s.done?'✓':'<i class="spin"></i>'}</span>${esc(s.t)}</li>`).join('')}</ul>`:'';}
@@ -5502,7 +5523,7 @@ function stepsPaint(){const el=document.getElementById('jv-steps');if(el)el.inne
 function stepAdd(tx){clearTimeout(STEPS.timer);STEPS.list.forEach(s=>s.done=true);STEPS.list.push({t:tx,done:false});if(STEPS.list.length>7)STEPS.list.shift();stepsPaint();}
 function stepsEnd(label){STEPS.list.forEach(s=>s.done=true);if(label)STEPS.list.push({t:label,done:true});stepsPaint();clearTimeout(STEPS.timer);STEPS.timer=setTimeout(()=>{STEPS.list=[];stepsPaint();},7000);}
 function stepsClear(){clearTimeout(STEPS.timer);STEPS.list=[];stepsPaint();}
-const aStepLabel=c=>{const i=c.input||{},q=s=>'«'+aCl(s,40)+'»';return ({search_tasks:'Ищу задачи',get_task:'Читаю задачу '+q(i.task),get_project:'Читаю проект '+q(i.name),get_overview:'Смотрю раздел',create_task:'Создаю задачу '+q(i.title),update_task:'Обновляю задачу '+q(i.task),delete_task:'Удаляю задачу '+q(i.task),add_note:'Добавляю заметку',create_project:'Создаю проект '+q(i.name),delete_project:'Удаляю проект '+q(i.name),add_inbox:'Записываю во «Входящие»',add_idea:'Добавляю идею',create_habit:'Создаю регулярную задачу '+q(i.name),mark_habit:'Отмечаю '+q(i.name),delete_habit:'Удаляю регулярную задачу '+q(i.name)})[c.name]||'Выполняю действие';};
+const aStepLabel=c=>{const i=c.input||{},q=s=>'«'+aCl(s,40)+'»';return ({search_tasks:'Ищу задачи',get_task:'Читаю задачу '+q(i.task),get_project:'Читаю проект '+q(i.name),get_overview:'Смотрю раздел',go_to:'Открываю раздел',play_music:'Включаю музыку',stop_music:'Выключаю музыку',create_task:'Создаю задачу '+q(i.title),update_task:'Обновляю задачу '+q(i.task),delete_task:'Удаляю задачу '+q(i.task),add_note:'Добавляю заметку',create_project:'Создаю проект '+q(i.name),delete_project:'Удаляю проект '+q(i.name),add_inbox:'Записываю во «Входящие»',add_idea:'Добавляю идею',create_habit:'Создаю регулярную задачу '+q(i.name),mark_habit:'Отмечаю '+q(i.name),delete_habit:'Удаляю регулярную задачу '+q(i.name)})[c.name]||'Выполняю действие';};
 function agentFinish(wait,out){
   const i=S.chat.indexOf(wait);let msg;
   if(out.err)stepsClear();else if(out.pending)stepAdd('Жду вашего подтверждения');else stepsEnd('Готово');
@@ -5511,29 +5532,115 @@ function agentFinish(wait,out){
     msg={who:'bot',confirm:true,text:'Подтвердите: '+P.calls.map(aDescribe).join('; '),html:`${P.pre?esc(P.pre)+'<br><br>':''}<b>Подтвердите действие</b><br>${lines}<div class="agent-btns"><button class="btn small primary" type="button" data-act="chat-yes">Да, выполнить</button><button class="btn small" type="button" data-act="chat-no">Отмена</button></div>`};}
   else{const tx=out.text||'Готово.';msg={who:'bot',html:esc(tx).replace(/\n/g,'<br>'),text:tx};}
   if(i>=0)S.chat[i]=msg;else S.chat.push(msg);
+  AIA.last=Date.now();NUDGE.t=Date.now();
   CHAT.busy=false;S.focusChat=true;if(cur()==='assistant')render();
-  if(msg.text&&!out.err&&!CHAT.mute)voiceAfter(msg.text,!!out.pending);CHAT.mute=false;}
-async function agentChat(v){
-  if(CHAT.busy)return;CHAT.mute=false;
-  if(CHAT.pending){const ci=S.chat.findIndex(m=>m.confirm);if(ci>=0)S.chat[ci]={who:'bot',html:esc(S.chat[ci].text)+'<br><span class="muted">Отменено: вы написали другое сообщение.</span>',text:S.chat[ci].text};CHAT.pending=null;}
-  CHAT.busy=true;const wait={who:'bot',html:'<span class="muted"><i class="spin"></i> Думаю…</span>',wait:true};
-  stepsClear();stepAdd('Читаю проекты и задачи');
-  S.chat.push({who:'me',html:esc(v),text:v},wait);S.focusChat=true;render();
-  const hist=[];S.chat.filter(m=>!m.wait&&(m.who==='me'||m.who==='bot')&&!m.confirm).slice(-11).forEach(m=>{const role=m.who==='me'?'user':'assistant',c=String(m.text||chatText(m.html)).slice(0,3000);if(!c.trim())return;
+  const mute=CHAT.mute;CHAT.mute=false;
+  if(mute||out.err){if(SPQ.act)spqCancel();agentVoiceDone();}
+  else if(SPQ.act){const ex=out.pending?msg.text:(out.speakExtra!=null?out.speakExtra:(out.streamed?'':(msg.text||'')));if(ex)spqFeed(ex+' ');spqEnd(agentVoiceDone);}
+  else if(msg.text)voiceAfter(msg.text,!!out.pending);}
+const agentVoiceDone=()=>{voiceUi();if(VOICE.talk&&!VOICE.on&&!CHAT.busy)setTimeout(()=>voiceStart(),250);};
+function agentHist(){const hist=[];S.chat.filter(m=>!m.wait&&(m.who==='me'||m.who==='bot')&&!m.confirm).slice(-11).forEach(m=>{const role=m.who==='me'?'user':'assistant',c=String(m.text||chatText(m.html)).slice(0,3000);if(!c.trim())return;
     if(hist.length&&hist[hist.length-1].role===role)hist[hist.length-1].content+='\n'+c;else hist.push({role,content:c});});
-  while(hist.length&&hist[0].role!=='user')hist.shift();
+  while(hist.length&&hist[0].role!=='user')hist.shift();return hist;}
+function voiceRecStop(){if(VOICE.on){try{VOICE.rec&&VOICE.rec.abort();}catch(e){}}}
+async function agentChat(v){
+  if(CHAT.busy)return;CHAT.mute=false;NUDGE.t=Date.now();
+  if(CHAT.pending){const ci=S.chat.findIndex(m=>m.confirm);if(ci>=0)S.chat[ci]={who:'bot',html:esc(S.chat[ci].text)+'<br><span class="muted">Отменено: вы написали другое сообщение.</span>',text:S.chat[ci].text};CHAT.pending=null;}
+  CHAT.busy=true;voiceRecStop();const wait={who:'bot',html:'<span class="muted"><i class="spin"></i> Думаю…</span>',wait:true};
+  stepsClear();stepAdd('Читаю проекты и задачи');
+  S.chat.push({who:'me',html:esc(v),text:v},wait);S.focusChat=true;
+  if(VOICE.speak||VOICE.talk)spqBegin();else SPQ.act=false;
+  softRender();
+  const hist=agentHist();
   let out;try{out=await agentStep(hist,0,wait);}catch(e){out={err:e||{}};}
+  agentFinish(wait,out);}
+/* ассистент сам заговаривает: если вы давно молчите, задаёт вопрос о проектах, шутит или предлагает музыку */
+async function agentNudge(){
+  NUDGE.t=Date.now();if(CHAT.busy||CHAT.pending||!agentOn()||LOCK.on)return;
+  CHAT.busy=true;voiceRecStop();const wait={who:'bot',html:'',wait:true};stepsClear();
+  if(VOICE.speak||VOICE.talk)spqBegin();else SPQ.act=false;
+  jvSetState();
+  const hist=agentHist(),pr='(Служебная подсказка приложения, это не слова пользователя: он давно молчит и работает. Как живой друг и наставник, задай ОДИН короткий интересный вопрос о его проектах или задачах (используй данные), либо тепло пошути, либо предложи включить музыку. Одна или две фразы, без приветствия.)';
+  if(hist.length&&hist[hist.length-1].role==='user')hist[hist.length-1].content+='\n'+pr;else hist.push({role:'user',content:pr});
+  let out;try{out=await agentStep(hist,0,wait);}catch(e){out={err:e||{}};}
+  if(out.err){CHAT.busy=false;if(SPQ.act)spqCancel();stepsClear();agentVoiceDone();return;}
   agentFinish(wait,out);}
 async function agentConfirm(yes){
   const P=CHAT.pending;if(!P||CHAT.busy)return;CHAT.pending=null;CHAT.busy=true;
   const ci=S.chat.findIndex(m=>m.confirm);if(ci>=0)S.chat[ci]={who:'bot',html:esc(S.chat[ci].text)+`<br><span class="muted">${yes?'Подтверждено.':'Отменено.'}</span>`,text:S.chat[ci].text};
-  const wait={who:'bot',html:'<span class="muted"><i class="spin"></i> '+(yes?'Выполняю…':'Хорошо…')+'</span>',wait:true};stepAdd(yes?'Выполняю подтверждённое':'Отменяю');if(yes)P.calls.forEach(c=>stepAdd(aStepLabel(c)));S.chat.push(wait);render();
+  const wait={who:'bot',html:'<span class="muted"><i class="spin"></i> '+(yes?'Выполняю…':'Хорошо…')+'</span>',wait:true};stepAdd(yes?'Выполняю подтверждённое':'Отменяю');if(yes)P.calls.forEach(c=>stepAdd(aStepLabel(c)));S.chat.push(wait);voiceRecStop();if(VOICE.speak||VOICE.talk)spqBegin();else SPQ.act=false;softRender();
   let out;try{const res=yes?await agentExecAll(P.calls,wait):{blocks:P.calls.map(c=>({type:'tool_result',tool_use_id:c.id,content:'Пользователь отменил действие. Ничего не выполнено.',is_error:true}))};
     out=await agentStep(P.msgs.concat([{role:'user',content:res.blocks}]),P.depth+1,wait);}catch(e){out={err:e||{}};}
   agentFinish(wait,out);}
+/* ---------- потоковая озвучка: ответ начинает звучать по первому предложению, пока модель ещё пишет ---------- */
+const SPQ={act:false,gen:0,buf:'',q:[],busy:false,ended:false,done:null,first:true};
+function spqBegin(){speakStop();SPQ.gen=TTS.gen;SPQ.act=true;SPQ.buf='';SPQ.q=[];SPQ.busy=false;SPQ.ended=false;SPQ.done=null;SPQ.first=true;}
+function spqCancel(){SPQ.act=false;SPQ.q=[];SPQ.buf='';SPQ.done=null;speakStop();}
+const spqClean=t=>String(t).replace(/<[^>]+>/g,' ').replace(/[«»*_#`]/g,'').replace(/\s+/g,' ').trim();
+function spqFeed(d){if(!SPQ.act)return;if(SPQ.gen!==TTS.gen){SPQ.act=false;return;}SPQ.buf+=d;spqCut(false);}
+function spqCut(fin){
+  for(;;){let i=-1,m;const re=fin?/[.!?…]+(\s|$)/g:/[.!?…]+\s/g;
+    while((m=re.exec(SPQ.buf))){const end=m.index+m[0].length;if(end>=(SPQ.first?12:28)||fin){i=end;break;}}
+    if(i<0&&SPQ.buf.length>120){const k=SPQ.buf.lastIndexOf(', ',120);if(k>40)i=k+1;}
+    if(i<0)break;const t=spqClean(SPQ.buf.slice(0,i));SPQ.buf=SPQ.buf.slice(i);if(t)spqPush(t);}
+  if(fin){const t=spqClean(SPQ.buf);SPQ.buf='';if(t)spqPush(t);}}
+function spqPush(t){const it={s:t,p:null};if(ttsAvail()){it.p=ttsFetch(t);it.p.catch(()=>{});}SPQ.q.push(it);SPQ.first=false;spqPump();}
+function spqPump(){
+  if(SPQ.busy||!SPQ.act)return;const it=SPQ.q.shift();
+  if(!it){if(SPQ.ended)spqFinish();return;}
+  SPQ.busy=true;VOICE.speaking=true;jvSetState();const gen=SPQ.gen,next=()=>{if(gen!==TTS.gen)return;SPQ.busy=false;spqPump();};
+  const sys=()=>{if(!('speechSynthesis' in window)){next();return;}const u=new SpeechSynthesisUtterance(it.s);u.lang='ru-RU';const v=ruVoice();if(v)u.voice=v;u.rate=VOICE.rate;u.pitch=VOICE.pitch;u.onend=next;u.onerror=next;speechSynthesis.speak(u);};
+  if(!it.p){sys();return;}
+  it.p.then(blob=>{if(gen!==TTS.gen)return;const url=URL.createObjectURL(blob),a=new Audio(url);TTS.aud=a;const nx=()=>{try{URL.revokeObjectURL(url);}catch(x){}next();};a.onended=nx;a.onerror=nx;a.play().catch(nx);})
+   .catch(e=>{if(gen!==TTS.gen)return;if(e&&(e.code==='nocfg'||e.code==='auth'))TTS.ok=false;if(!TTS.warned){TTS.warned=true;toast(e&&e.code==='nocfg'?'Облачный голос не настроен: говорю системным голосом.':'Облачный голос недоступен: говорю системным голосом.');}sys();});}
+function spqEnd(cb){if(!SPQ.act){if(cb)cb();return;}SPQ.ended=true;SPQ.done=cb||null;spqCut(true);spqPump();}
+function spqFinish(){const cb=SPQ.done;SPQ.act=false;SPQ.done=null;VOICE.speaking=false;TTS.aud=null;jvSetState();if(cb)cb();else voiceUi();}
+function softRender(){if(cur()!=='assistant'){const a=document.activeElement;if(a&&a!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;}render();}
+
+/* ---------- музыка: тихий фон, который ассистент включает сам (синтез в браузере, без файлов) ---------- */
+const MUS={ctx:null,bus:null,lp:null,on:false,mood:'',tm:0,nx:0,st:0,ch:0,noise:null};
+const MUS_M={calm:{n:'спокойную',bpm:64,root:57,pr:[[0,7,12,16],[-3,4,9,12],[-5,2,7,11],[-7,0,5,9]],sc:[0,2,4,7,9,12,14],arp:.45,beat:0,pad:.085},
+  focus:{n:'лёгкую рабочую',bpm:78,root:55,pr:[[0,7,10,14],[-2,5,10,14],[-4,3,7,12],[-5,2,7,10]],sc:[0,3,5,7,10,12],arp:.3,beat:1,pad:.07},
+  energy:{n:'бодрую',bpm:104,root:52,pr:[[0,7,12,16],[5,12,17,21],[7,14,19,23],[3,10,15,19]],sc:[0,2,4,7,9,12,16],arp:.6,beat:2,pad:.06}};
+const mFreq=n=>440*Math.pow(2,(n-69)/12);
+function musNote(f,t,d,type,v,att){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MUS.lp);o.start(t);o.stop(t+d+.05);}
+function musHat(t,v){const c=MUS.ctx;if(!MUS.noise){const b=c.createBuffer(1,Math.floor(c.sampleRate*.1),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);MUS.noise=b;}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=MUS.noise;f.type='highpass';f.frequency.value=6500;g.gain.value=v;s.connect(f);f.connect(g);g.connect(MUS.lp);s.start(t);}
+function musKick(t){const c=MUS.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(MUS.lp);o.start(t);o.stop(t+.25);}
+function musSched(){if(!MUS.on||!MUS.ctx)return;const c=MUS.ctx,M=MUS_M[MUS.mood],sd=60/M.bpm/2;
+  while(MUS.nx<c.currentTime+.5){const t=Math.max(MUS.nx,c.currentTime+.02),s=MUS.st%8;
+    if(s===0){MUS.ch=(MUS.ch+1)%M.pr.length;const ch=M.pr[MUS.ch];ch.forEach(n=>musNote(mFreq(M.root+n),t,sd*8.5,'triangle',M.pad,sd*2));musNote(mFreq(M.root+ch[0]-24),t,sd*4,'sine',.16,.05);}
+    if(M.beat===2&&s%4===0)musKick(t);
+    if(M.beat&&s%2===1)musHat(t,.05);
+    if(M.beat===2&&s%4===2)musNote(mFreq(M.root+M.pr[MUS.ch][0]-24),t,sd*1.6,'sine',.14,.02);
+    if(Math.random()<M.arp){const n=M.sc[Math.floor(Math.random()*M.sc.length)]+M.pr[MUS.ch][0]+12;musNote(mFreq(M.root+n),t,sd*3,'sine',.075,.01);}
+    MUS.nx+=sd;MUS.st++;}}
+function musPlay(mood){mood=MUS_M[mood]?mood:'calm';
+  try{if(!MUS.ctx){const c=new (window.AudioContext||window.webkitAudioContext)(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;const g=c.createGain();g.gain.value=.5;lp.connect(g);g.connect(c.destination);MUS.ctx=c;MUS.lp=lp;MUS.bus=g;}
+    MUS.ctx.resume&&MUS.ctx.resume();MUS.mood=mood;MUS.on=true;MUS.nx=MUS.ctx.currentTime+.05;MUS.st=0;MUS.ch=-1;clearInterval(MUS.tm);MUS.tm=setInterval(musSched,200);musDuck();musSched();}catch(e){}
+  return MUS_M[mood].n;}
+function musStop(){MUS.on=false;clearInterval(MUS.tm);try{MUS.bus&&MUS.bus.gain.setTargetAtTime(.0001,MUS.ctx.currentTime,.3);setTimeout(()=>{if(!MUS.on&&MUS.ctx){try{MUS.ctx.close();}catch(e){}MUS.ctx=null;MUS.lp=null;MUS.bus=null;MUS.noise=null;}},1500);}catch(e){}}
+function musDuck(){if(!MUS.bus||!MUS.on)return;const quiet=VOICE.speaking||CHAT.busy||(typeof VAD!=='undefined'&&VAD.on&&(VAD.level||0)>.06);try{MUS.bus.gain.setTargetAtTime(quiet?.12:.5,MUS.ctx.currentTime,.25);}catch(e){}}
+setInterval(()=>{try{musDuck();}catch(e){}},400);
+
+/* ---------- ассистент на связи в любом разделе: мини-ядро с подсказкой, пока включён режим разговора ---------- */
+const AIA={last:0,res:false};
+const NUDGE={on:true,t:Date.now()};try{NUDGE.on=localStorage.getItem('nq-nudge')!=='0';}catch(e){}
+function aiaResume(){if(AIA.res||!agentOn())return;AIA.res=true;let want=false;try{want=localStorage.getItem('nq-talk')==='1';}catch(e){}
+  if(!want||!voiceSR()||!navigator.permissions||!navigator.permissions.query)return;
+  navigator.permissions.query({name:'microphone'}).then(r=>{if(r.state==='granted'&&!VOICE.talk){VOICE.talk=true;VOICE.idle=0;voiceStart();toast('Ассистент на связи: режим разговора включён.');}}).catch(()=>{});}
+function aiaUpdate(){
+  aiaResume();
+  if(AIA.res){try{localStorage.setItem('nq-talk',VOICE.talk?'1':'0');}catch(e){}}
+  if(NUDGE.on&&VOICE.talk&&!CHAT.busy&&!CHAT.pending&&!VOICE.speaking&&!document.hidden&&Date.now()-NUDGE.t>360000)agentNudge();
+  let el=document.getElementById('aia');const w=agentOn()&&(VOICE.talk||VOICE.speaking||CHAT.busy||MUS.on)&&cur()!=='assistant'&&!LOCK.on;
+  if(!w){if(el)el.remove();return;}
+  if(!el){el=document.createElement('a');el.id='aia';el.className='aia';el.href='#assistant';el.setAttribute('aria-label','Ассистент на связи. Открыть раздел AI-ассистент');el.innerHTML='<i class="aia-dot"></i><span class="aia-st"></span><span class="aia-tx"></span>';document.body.appendChild(el);}
+  const st=jvState();el.dataset.state=st;el.querySelector('.aia-st').textContent=({think:'Думаю…',listen:'Слушаю вас',speak:'Говорю',idle:VOICE.talk?'На связи':'Музыка играет'})[st]||'';
+  const lb=[...S.chat].reverse().find(m=>m.who==='bot'&&!m.wait&&m.text),tx=el.querySelector('.aia-tx');tx.textContent=lb&&Date.now()-AIA.last<14000?aCl(lb.text,150):'';}
+setInterval(aiaUpdate,500);
 /* ---------- голос: распознавание речи и озвучка (Chrome и Edge на компьютере) ---------- */
-const VOICE={rec:null,on:false,talk:false,speaking:false,idle:0,name:'',engine:'system',cvoice:'dmitry',bsens:1,rate:.98,pitch:.92,barge:(()=>{try{return localStorage.getItem('nq-barge')!=='0';}catch(e){return true;}})(),speak:(()=>{try{return localStorage.getItem('nq-speak')!=='0';}catch(e){return true;}})()};
-try{const sv=JSON.parse(localStorage.getItem('nq-voice')||'null');if(sv){VOICE.name=String(sv.name||'');VOICE.rate=Math.min(1.4,Math.max(.7,+sv.rate||.98));VOICE.pitch=Math.min(1.4,Math.max(.5,+sv.pitch||.92));if(sv.engine==='cloud')VOICE.engine='cloud';if(sv.cvoice==='svetlana')VOICE.cvoice='svetlana';if([0,1,2].includes(sv.bsens))VOICE.bsens=sv.bsens;}}catch(e){}
+const VOICE={rec:null,on:false,talk:false,speaking:false,idle:0,name:'',engine:'system',cvoice:'dmitry',bsens:1,rate:1.15,pitch:.92,barge:(()=>{try{return localStorage.getItem('nq-barge')!=='0';}catch(e){return true;}})(),speak:(()=>{try{return localStorage.getItem('nq-speak')!=='0';}catch(e){return true;}})()};
+try{const sv=JSON.parse(localStorage.getItem('nq-voice')||'null');if(sv&&localStorage.getItem('nq-voice-v2')!=='1'){sv.rate=Math.max(+sv.rate||0,1.15);}localStorage.setItem('nq-voice-v2','1');if(sv){VOICE.name=String(sv.name||'');VOICE.rate=Math.min(1.8,Math.max(.7,+sv.rate||1.15));VOICE.pitch=Math.min(1.4,Math.max(.5,+sv.pitch||.92));if(sv.engine==='cloud')VOICE.engine='cloud';if(sv.cvoice==='svetlana')VOICE.cvoice='svetlana';if([0,1,2].includes(sv.bsens))VOICE.bsens=sv.bsens;}}catch(e){}
 const voiceSave=()=>{try{localStorage.setItem('nq-voice',JSON.stringify({name:VOICE.name,rate:VOICE.rate,pitch:VOICE.pitch,engine:VOICE.engine,cvoice:VOICE.cvoice,bsens:VOICE.bsens}));}catch(e){}};
 const voiceSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 const micLbl=()=>VOICE.on?'Слушаю… (нажмите, чтобы остановить)':VOICE.speaking?'Перебить':'Говорить';
@@ -5545,7 +5652,7 @@ function ruVoice(){const v=ruVoices();if(VOICE.name){const f=v.find(x=>x.name===
 const JV_LABEL={idle:'Готов к работе',think:'Думаю…',listen:'Слушаю вас',speak:'Говорю'};
 const JV_HINT={idle:'Нажмите микрофон и говорите или напишите вопрос',think:'Думаю над запросом…',listen:'Слушаю. Скажите, что сделать',speak:'Нажмите микрофон, чтобы перебить'};
 const jvState=()=>CHAT.busy?'think':VOICE.on?'listen':VOICE.speaking?'speak':'idle';
-function jvSetState(){const st=jvState(),c=document.querySelector('.jv-core'),l=document.getElementById('jv-status'),h=document.getElementById('jv-hint');
+function jvSetState(){try{musDuck();}catch(e){}const st=jvState(),c=document.querySelector('.jv-core'),l=document.getElementById('jv-status'),h=document.getElementById('jv-hint');
   if(c){c.dataset.state=st;c.setAttribute('aria-label','Ядро ассистента: '+JV_LABEL[st]);}if(l)l.textContent=JV_LABEL[st];if(h)h.textContent=JV_HINT[st];if(typeof ORB!=='undefined'&&ORB.reduced)orbDraw(performance.now());if(typeof vadSync==='function')vadSync();}
 try{if('speechSynthesis' in window)speechSynthesis.addEventListener('voiceschanged',()=>{if(cur()==='assistant'&&!CHAT.busy&&!document.getElementById('chat-in')?.matches(':focus'))render();});}catch(e){}
 const TTS={ok:null,aud:null,gen:0,warned:false,force:false};
@@ -5592,10 +5699,11 @@ function voiceStart(){
   r.onerror=e=>{const er=e&&e.error;if(er==='not-allowed'||er==='service-not-allowed'){VOICE.talk=false;toast('Разрешите доступ к микрофону для этого сайта (значок замка рядом с адресом).');}else if(er==='no-speech'){VOICE.idle++;}else if(er==='network'){VOICE.talk=false;toast('Нет связи с сервисом распознавания речи.');}};
   r.onend=()=>{VOICE.rec=null;VOICE.on=false;const txt=fin.trim();
     if(txt){VOICE.idle=0;voiceUi();voiceFinal(txt);return;}
-    if(VOICE.talk&&VOICE.idle<2){voiceUi();setTimeout(()=>voiceStart(),200);return;}
-    if(VOICE.talk){VOICE.talk=false;toast('Режим разговора выключен: я вас не слышу.');}voiceUi();};
+    if(VOICE.talk){voiceUi();setTimeout(()=>voiceStart(),VOICE.idle>3?1500:300);return;}
+    voiceUi();};
   VOICE.rec=r;VOICE.on=true;try{r.start();}catch(e){VOICE.on=false;VOICE.rec=null;}voiceUi();}
 async function chatAsk(v){
+  if(!CHAT.busy&&navIntent(v))return;
   if(agentOn())return agentChat(v);
   if(CHAT.busy)return;CHAT.busy=true;
   const wait={who:'bot',html:'<span class="muted"><i class="spin"></i> Думаю…</span>',wait:true};
@@ -5618,6 +5726,46 @@ if(CL.on){
   addEventListener('beforeunload',e=>{if(CL.user&&CL.snap&&(CL.busy||clDiff().n)){e.preventDefault();e.returnValue='';}});
   addEventListener('online',()=>{clearTimeout(CL.timer);CL.timer=setTimeout(clFlush,300);});
 }
+
+/* ---- скриншоты: вставка из буфера (Ctrl+V) прямо в описание и заметки, без кнопки ---- */
+function imgStrip(x,text,kind,w){const ids=[...String(text||'').matchAll(/\[скрин:([a-z0-9]{3,8})\]/g)].map(m=>m[1]);if(!ids.length)return '';
+  const th=ids.map(k=>(x.files||[]).find(f=>String(f.name).indexOf('скрин-'+k+'.')===0)).filter(f=>f&&f.url);
+  return th.length?`<div class="pimgs">${th.map(f=>{const k=String(f.name).slice(6,f.name.lastIndexOf('.'));return `<span class="pimgw"><button type="button" class="pimg" data-act="pimg-open" data-src="${esc(f.url)}" aria-label="Открыть скриншот"><img src="${esc(f.url)}" alt="Скриншот"></button><button type="button" class="pimg-x" data-act="pimg-del" data-kind="${kind}" data-id="${esc(x.id)}" data-w="${esc(w)}" data-k="${esc(k)}" aria-label="Удалить скриншот" title="Удалить скриншот">×</button></span>`;}).join('')}</div>`:'';}
+function pasteOwner(t){
+  const dc=t.dataset.change||'';
+  if(dc==='td-desc'||dc==='td-note-edit')return {kind:'task',id:t.dataset.id};
+  if(dc==='note-edit')return {kind:'project',id:t.dataset.id};
+  if(t.id==='td-note'){const b=t.closest('.addrow')&&t.closest('.addrow').querySelector('[data-act="td-note-add"]');return b?{kind:'task',id:b.dataset.id}:null;}
+  if(t.id==='note-in'&&!t.dataset.nk){const b=t.closest('.addrow')&&t.closest('.addrow').querySelector('[data-act="note-add"]');return b?{kind:'project',id:b.dataset.id}:null;}
+  return null;}
+document.addEventListener('paste',e=>{
+  const t=e.target;if(!t||t.tagName!=='TEXTAREA')return;
+  const its=[...((e.clipboardData&&e.clipboardData.items)||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type));if(!its.length)return;
+  const o=pasteOwner(t);if(!o)return;e.preventDefault();
+  its.forEach(it=>{const f=it.getAsFile();if(!f)return;const tok=Math.random().toString(36).slice(2,6),ext=(f.type.split('/')[1]||'png').replace('jpeg','jpg').replace(/[^a-z0-9]/g,''),file=new File([f],'скрин-'+tok+'.'+ext,{type:f.type}),mk='[скрин:'+tok+']',a=t.selectionStart,b=t.selectionEnd;
+    t.value=t.value.slice(0,a)+mk+t.value.slice(b);t.selectionStart=t.selectionEnd=a+mk.length;
+    t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));
+    if(o.kind==='project')Promise.resolve(pfAdd(o.id,[file])).then(()=>{if(!document.activeElement||document.activeElement===document.body)render();});else attUpload('task',o.id,[file]);});
+  toast('Скриншот вставлен.');});
+/* заметки растут вместе с текстом: без полосы прокрутки (запасной вариант для старых браузеров) */
+if(!(window.CSS&&CSS.supports&&CSS.supports('field-sizing','content'))){const SEL='.tnote textarea,.note-card textarea,#td-note,#note-in';
+  addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches(SEL))autosize(t);});
+  setInterval(()=>document.querySelectorAll(SEL).forEach(el=>{if(el.offsetParent)autosize(el);}),1500);}
+/* ---- голосовая навигация: «открой раздел идеи», «открой проект Запуск склада», «открой задачу …» работает сразу, без обращения к Claude ---- */
+const NAV_MAP=[['plan',/^(план|недел|календар)/,'План'],['today',/^сегодн/,'Сегодня'],['inbox',/^входящ/,'Входящие'],['projects',/^(проекты|задачи|проекты и задачи)$/,'Проекты и задачи'],['ideas',/^иде/,'Идеи'],['routine',/^(регуляр|привыч)/,'Регулярные задачи'],['dev',/^обучен/,'Обучение'],['stats',/^(аналитик|статистик)/,'Аналитика'],['assistant',/^ассистент/,'AI-ассистент'],['settings',/^настройк/,'Настройки']];
+function navIntent(v){
+  const m=/^(?:(?:ну|давай|пожалуйста|а|и)\s+)*(?:открой(?:те)?|открыть|перейди(?:те)?|перейти|покажи(?:те)?|показать|зайди|зайти|переключись|перенеси меня)\s+(?:мне\s+)?(?:(?:в|на)\s+)?(?:раздел\s+|страниц[уа]\s+|вкладк[уа]\s+)?(.+?)[\s.!?]*$/i.exec(String(v).trim());if(!m)return false;
+  const rest=aNorm(m[1]);let hash='',label='';
+  const pm=/^проект\s+(?!и\s)(.+)$/.exec(rest),tm=/^задач[уаи]\s+(.+)$/.exec(rest);
+  if(pm){const r=aFind(S.projects,pm[1],p=>p.name);if(!r.err){hash='project-'+r.item.id;label='проект «'+r.item.name+'»';}}
+  else if(tm){const r=aFind(S.tasks,tm[1],x=>x.title);if(!r.err){hash='task-'+r.item.id;label='задачу «'+aCl(r.item.title,60)+'»';}}
+  if(!hash&&rest.split(' ').length<=4){const n=NAV_MAP.find(x=>x[1].test(rest));if(n){hash=n[0];label='раздел «'+n[2]+'»';}}
+  if(!hash&&rest.split(' ').length<=6){const r=aFind(S.projects,rest,p=>p.name);if(!r.err){hash='project-'+r.item.id;label='проект «'+r.item.name+'»';}}
+  if(!hash)return false;
+  const txt='Открываю '+label+'.';
+  S.chat.push({who:'me',html:esc(v),text:v},{who:'bot',html:esc(txt),text:txt});NUDGE.t=Date.now();AIA.last=Date.now();
+  if(location.hash==='#'+hash)render();else location.hash='#'+hash;
+  voiceAfter(txt,false);return true;}
 
 aliasHash();
 S.lastHash=location.hash;
