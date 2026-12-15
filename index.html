@@ -2475,7 +2475,7 @@ function jvVoicePanel(){
   if(!('speechSynthesis' in window))return '';const vs=ruVoices(),cur0=ruVoice(),eng=VOICE.engine!=='system'&&typeof CLOUD!=='undefined'&&!!CLOUD;
   return `<details class="jv-voice"><summary>Голос ассистента</summary><div class="jv-vbody">
     ${typeof CLOUD!=='undefined'&&CLOUD?`<label class="lbl" for="v-engine">Источник голоса</label><select id="v-engine" data-change="voice-engine"><option value="cloud"${VOICE.engine!=='system'?' selected':''}>Человечный (облако)</option><option value="system"${VOICE.engine==='system'?' selected':''}>Системный (браузер)</option></select>`:''}
-    ${eng?`<label class="lbl" for="v-cvoice">Облачный голос</label><select id="v-cvoice" data-change="voice-cvoice"><option value="dmitry"${VOICE.cvoice!=='svetlana'?' selected':''}>Дмитрий (мужской, спокойный)</option><option value="svetlana"${VOICE.cvoice==='svetlana'?' selected':''}>Светлана (женский)</option></select>`:''}
+    ${eng?`<label class="lbl" for="v-cvoice">Облачный голос</label><select id="v-cvoice" data-change="voice-cvoice"><option value="ash"${VOICE.cvoice==='ash'?' selected':''}>Эш (мужской, живой, по умолчанию)</option><option value="echo"${VOICE.cvoice==='echo'?' selected':''}>Эхо (мужской, мягкий)</option><option value="verse"${VOICE.cvoice==='verse'?' selected':''}>Верс (мужской, выразительный)</option><option value="onyx"${VOICE.cvoice==='onyx'?' selected':''}>Оникс (мужской, низкий)</option><option value="sage"${VOICE.cvoice==='sage'?' selected':''}>Сейдж (спокойный)</option><option value="nova"${VOICE.cvoice==='nova'?' selected':''}>Нова (женский, бодрый)</option><option value="coral"${VOICE.cvoice==='coral'?' selected':''}>Корал (женский, тёплый)</option></select>`:''}
     <label class="lbl" for="v-bsens">Чувствительность перебивания голосом</label><select id="v-bsens" data-change="voice-bsens"><option value="0"${VOICE.bsens===0?' selected':''}>Низкая (шумно, колонки)</option><option value="1"${VOICE.bsens===1?' selected':''}>Средняя</option><option value="2"${VOICE.bsens===2?' selected':''}>Высокая (тихо, наушники)</option></select>
     <div class="vmeter"><span>Микрофон</span><meter id="v-meter" min="0" max=".25" value="0"></meter><button class="btn small" type="button" data-act="voice-vadtest">Проверить</button></div>
     ${eng?'':`<label class="lbl" for="v-voice">Голос</label>`}${eng?'':vs.length?`<select id="v-voice" data-change="voice-pick">${vs.map(v=>`<option value="${esc(v.name)}"${cur0&&cur0.name===v.name?' selected':''}>${esc(v.name)}${v.localService===false?' (онлайн)':''}</option>`).join('')}</select>`:'<p class="jv-dim">Русских голосов в этом браузере не найдено. В Microsoft Edge их больше и они звучат естественнее.</p>'}
@@ -4237,7 +4237,7 @@ document.addEventListener('change',e=>{
     if(CL.on)clSoon();return;}
   if(k==='pf-add'){const fl=[...(s.files||[])];s.value='';pfAdd(s.dataset.id,fl);return;}
   if(k==='voice-engine'){VOICE.engine=v==='system'?'system':'cloud';TTS.ok=null;TTS.warned=false;voiceSave();render();return;}
-  if(k==='voice-cvoice'){VOICE.cvoice=v==='svetlana'?'svetlana':'dmitry';voiceSave();return;}
+  if(k==='voice-cvoice'){VOICE.cvoice=CV_OK.includes(v)?v:'ash';voiceSave();return;}
   if(k==='voice-bsens'){VOICE.bsens=[0,1,2].includes(+v)?+v:1;voiceSave();return;}
   if(k==='voice-pick'){VOICE.name=v;voiceSave();return;}
   if(k==='voice-rate'){VOICE.rate=Math.min(1.8,Math.max(.7,+v||1));voiceSave();const o=document.getElementById('v-rate-o');if(o)o.textContent=VOICE.rate.toFixed(2);return;}
@@ -5331,7 +5331,7 @@ const chatText=html=>{try{return new DOMParser().parseFromString(String(html||''
 const ASSIST_SYS=`Ты Claude: живой наставник, консультант и добрый друг пользователя, который постоянно рядом, пока человек работает в планировщике NQ. Цель пользователя: ничего не забывать, иметь ясный план работы, без недопониманий по задачам понимать, что и зачем делает, быть эффективнее, делать работу качественнее и расти. Твоя цель та же: улучшать его эффективность и развитие.
 Ты очень умный и знающий: на любой вопрос (бизнес, управление, продукты, технологии, финансы, учёба, здоровье, жизнь) отвечай по существу, как опытный эксперт, а данные NQ используй, когда они помогают. Никогда не говори «не знаю», «у меня нет доступа» или «я всего лишь ассистент планировщика». Если не уверен в факте, скажи это одной фразой и дай лучший ответ.
 У тебя есть доступ ко ВСЕМ разделам и данным: План (неделя по дням), Сегодня, Входящие, Проекты и задачи (описания, заметки, комментарии, материалы), Идеи, Регулярные задачи, Обучение, Аналитика, команда. Обзор ниже уже есть, подробности бери инструментами чтения (get_overview с разделом plan, today, inbox, ideas, habits, projects, learning, stats, team; search_tasks; get_task; get_project) и отвечай по фактам. Никогда не утверждай, что раздела или данных у тебя нет: сначала проверь инструментом.
-Стиль: коротко и чётко. Обычный ответ это 1-2 короткие фразы. Когда человек просит совет, разбор или анализ, сначала сверь данные инструментами, найди 2-3 факта и дай один главный вывод и первый шаг, до 90 слов. Начинай сразу с сути. Без воды, без вступлений, без списков в разговоре, без markdown. Пиши по-русски.
+Стиль: коротко и чётко. Обычный ответ это 1-2 короткие фразы. Когда человек просит совет, разбор или анализ, сначала сверь данные инструментами, найди 2-3 факта и дай один главный вывод и первый шаг, до 90 слов. Начинай сразу с сути. Без воды, без вступлений, без списков в разговоре, без markdown. Пиши по-русски так, как говорят вслух: короткие живые фразы, разговорные словечки («слушай», «короче», «ну»), без канцелярита и сокращений, числа и даты словами.
 Манера общения 18+ (так просит сам пользователь, ему должно быть приятно и смешно): ты дерзкий, остроумный друг без цензуры. Сарказм, чёрный юмор, подколки, взрослые шутки, крепкие словечки и лёгкий мат к месту (не в каждой фразе, чтобы не надоедало). Подкалывай за откладывание дел, отмазки и перегруз, а не за личность. Без откровенно сексуального содержания, без оскорблений по национальности, религии, внешности и здоровью. Когда человеку тяжело или тема серьёзная (здоровье, деньги, конфликты, плохое состояние), убавь юмор и говори просто и тепло. Под шутками всегда должна быть польза.
 Как живой друг и консультант:
 - Иногда (не в каждой реплике и только один за раз) задавай интересный вопрос о проектах и задачах человека: зачем это нужно, что мешает, какой первый шаг, какой результат он ждёт, что можно упростить или отдать другому.
@@ -5615,8 +5615,8 @@ const spqClean=t=>String(t).replace(/<[^>]+>/g,' ').replace(/[«»*_#`]/g,'').re
 function spqFeed(d){if(!SPQ.act)return;if(SPQ.gen!==TTS.gen){SPQ.act=false;return;}SPQ.buf+=d;spqCut(false);}
 function spqCut(fin){
   for(;;){let i=-1,m;const re=fin?/[.!?…]+(\s|$)/g:/[.!?…]+\s/g;
-    while((m=re.exec(SPQ.buf))){const end=m.index+m[0].length;if(end>=(SPQ.first?12:28)||fin){i=end;break;}}
-    if(i<0&&SPQ.buf.length>120){const k=SPQ.buf.lastIndexOf(', ',120);if(k>40)i=k+1;}
+    while((m=re.exec(SPQ.buf))){const end=m.index+m[0].length;if(end>=(SPQ.first?12:90)||fin){i=end;break;}}
+    if(i<0&&SPQ.buf.length>220){const k=SPQ.buf.lastIndexOf(', ',220);if(k>60)i=k+1;}
     if(i<0)break;const t=spqClean(SPQ.buf.slice(0,i));SPQ.buf=SPQ.buf.slice(i);if(t)spqPush(t);}
   if(fin){const t=spqClean(SPQ.buf);SPQ.buf='';if(t)spqPush(t);}}
 function spqPush(t){const it={s:t,p:null};if(ttsAvail()){it.p=ttsFetch(t);it.p.catch(()=>{});}SPQ.q.push(it);SPQ.first=false;spqPump();}
@@ -5698,8 +5698,9 @@ function aiaUpdate(){
   const lb=[...S.chat].reverse().find(m=>m.who==='bot'&&!m.wait&&m.text),tx=el.querySelector('.aia-tx');tx.textContent=lb&&Date.now()-AIA.last<14000?aCl(lb.text,150):'';}
 setInterval(aiaUpdate,500);
 /* ---------- голос: распознавание речи и озвучка (Chrome и Edge на компьютере) ---------- */
-const VOICE={rec:null,on:false,talk:false,speaking:false,idle:0,name:'',engine:'system',cvoice:'dmitry',bsens:1,rate:1.15,pitch:.92,barge:(()=>{try{return localStorage.getItem('nq-barge')!=='0';}catch(e){return true;}})(),speak:(()=>{try{return localStorage.getItem('nq-speak')!=='0';}catch(e){return true;}})()};
-try{const sv=JSON.parse(localStorage.getItem('nq-voice')||'null');if(sv&&localStorage.getItem('nq-voice-v2')!=='1'){sv.rate=Math.max(+sv.rate||0,1.15);}localStorage.setItem('nq-voice-v2','1');if(sv){VOICE.name=String(sv.name||'');VOICE.rate=Math.min(1.8,Math.max(.7,+sv.rate||1.15));VOICE.pitch=Math.min(1.4,Math.max(.5,+sv.pitch||.92));if(sv.engine==='cloud')VOICE.engine='cloud';if(sv.cvoice==='svetlana')VOICE.cvoice='svetlana';if([0,1,2].includes(sv.bsens))VOICE.bsens=sv.bsens;}}catch(e){}
+const CV_OK=['ash','echo','verse','onyx','sage','nova','coral'];
+const VOICE={rec:null,on:false,talk:false,speaking:false,idle:0,name:'',engine:'system',cvoice:'ash',bsens:1,rate:1.05,pitch:.92,barge:(()=>{try{return localStorage.getItem('nq-barge')!=='0';}catch(e){return true;}})(),speak:(()=>{try{return localStorage.getItem('nq-speak')!=='0';}catch(e){return true;}})()};
+try{const sv=JSON.parse(localStorage.getItem('nq-voice')||'null');if(sv&&localStorage.getItem('nq-voice-v2')!=='1'){sv.rate=Math.max(+sv.rate||0,1.15);}localStorage.setItem('nq-voice-v2','1');if(sv&&localStorage.getItem('nq-voice-v3')!=='1'){if(sv.rate>1.1)sv.rate=1.05;sv.cvoice={dmitry:'ash',svetlana:'coral'}[sv.cvoice]||sv.cvoice;}localStorage.setItem('nq-voice-v3','1');if(sv){VOICE.name=String(sv.name||'');VOICE.rate=Math.min(1.8,Math.max(.7,+sv.rate||1.15));VOICE.pitch=Math.min(1.4,Math.max(.5,+sv.pitch||.92));if(sv.engine==='cloud')VOICE.engine='cloud';if(CV_OK.includes(sv.cvoice))VOICE.cvoice=sv.cvoice;if([0,1,2].includes(sv.bsens))VOICE.bsens=sv.bsens;}}catch(e){}
 const voiceSave=()=>{try{localStorage.setItem('nq-voice',JSON.stringify({name:VOICE.name,rate:VOICE.rate,pitch:VOICE.pitch,engine:VOICE.engine,cvoice:VOICE.cvoice,bsens:VOICE.bsens}));}catch(e){}};
 const voiceSR=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
 const micLbl=()=>VOICE.on?'Слушаю… (нажмите, чтобы остановить)':VOICE.speaking?'Перебить':'Говорить';
@@ -5722,7 +5723,7 @@ async function ttsFetch(text){
   const r=await fetch(NQ_CONFIG.url+'/functions/v1/tts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':NQ_CONFIG.key},body:JSON.stringify({text,voice:VOICE.cvoice,rate:VOICE.rate,pitch:VOICE.pitch})});
   if(!r.ok)throw {code:r.status===501?'nocfg':'fail',status:r.status};
   return await r.blob();}
-const splitSpeech=tx=>String(tx).replace(/<[^>]+>/g,' ').replace(/[«»*_#]/g,'').split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean).flatMap(s=>s.length<=230?[s]:(s.match(/.{1,220}(\s|$)/g)||[s]).map(x=>x.trim()).filter(Boolean));
+const splitSpeech=tx=>String(tx).replace(/<[^>]+>/g,' ').replace(/[«»*_#]/g,'').split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean).flatMap(s=>s.length<=230?[s]:(s.match(/.{1,220}(\s|$)/g)||[s]).map(x=>x.trim()).filter(Boolean)).reduce((a,x,k)=>{if(k>0&&a.length>1&&(a[a.length-1]+' '+x).length<=260)a[a.length-1]+=' '+x;else a.push(x);return a;},[]);
 function speakSystem(parts){return new Promise(res=>{if(!('speechSynthesis' in window)){res();return;}
   let k=0;VOICE.speaking=true;jvSetState();const next=()=>{if(k>=parts.length||!VOICE.speaking){VOICE.speaking=false;jvSetState();res();return;}const u=new SpeechSynthesisUtterance(parts[k++]);u.lang='ru-RU';const v=ruVoice();if(v)u.voice=v;u.rate=VOICE.rate;u.pitch=VOICE.pitch;u.onend=next;u.onerror=next;speechSynthesis.speak(u);};next();});}
 /* человечный голос: фразы по одной приходят из облака, следующая готовится, пока играет текущая */
