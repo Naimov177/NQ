@@ -1646,8 +1646,6 @@ dialog.att[open]{display:flex;flex-direction:column}
 <button class="fab" data-act="qc-open" type="button" aria-label="Быстрый ввод" title="Быстрый ввод (N)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-            <svg class="i-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            <svg class="i-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -2496,7 +2494,7 @@ function vAssistant(){
       <div class="jv-steps" id="jv-steps" aria-live="polite">${stepsHtml()}</div>
       <p class="jv-hint" id="jv-hint">${JV_HINT[st]}</p>
       ${agentOn()?`<div class="vbar"><button class="mic${VOICE.on?' on':''}" type="button" data-act="voice-mic" aria-pressed="${VOICE.on}"${voiceSR()?'':' disabled'}>${MIC_SVG}<span class="mic-lbl">${micLbl()}</span></button>
-        <div class="vopts"><button class="btn small${VOICE.talk?' on':''}" type="button" data-act="voice-talk" aria-pressed="${VOICE.talk}"${voiceSR()?'':' disabled'}>Режим разговора</button><button class="btn small${GST.on?' on':''}" type="button" data-act="gest-toggle" aria-pressed="${GST.on}">Жесты</button><label class="vspeak"><input type="checkbox" data-change="voice-speak"${VOICE.speak?' checked':''}> Озвучивать ответы</label><label class="vspeak"><input type="checkbox" data-change="voice-barge"${VOICE.barge?' checked':''}> Перебивать голосом</label><label class="vspeak"><input type="checkbox" data-change="voice-nudge"${NUDGE.on?' checked':''}> Сам задаёт вопросы</label>${MUS.on?'<button class="btn small" type="button" data-act="mus-stop">Выключить музыку</button>':''}${VOICE.speaking?'<button class="btn small" type="button" data-act="voice-stop">Остановить речь</button>':''}${voiceSR()?'':'<span class="muted small">Голосовой ввод есть в Chrome и Edge на компьютере.</span>'}</div></div>`:''}
+        <div class="vopts"><button class="btn small${VOICE.talk?' on':''}" type="button" data-act="voice-talk" aria-pressed="${VOICE.talk}"${voiceSR()?'':' disabled'}>Режим разговора</button><button class="btn small${GST.on?' on':''}" type="button" data-act="gest-toggle" aria-pressed="${GST.on}">Жесты</button><label class="vspeak"><input type="checkbox" data-change="voice-speak"${VOICE.speak?' checked':''}> Озвучивать ответы</label><label class="vspeak"><input type="checkbox" data-change="voice-barge"${VOICE.barge?' checked':''}> Перебивать голосом</label><label class="vspeak"><input type="checkbox" data-change="voice-nudge"${NUDGE.on?' checked':''}> Сам задаёт вопросы</label><label class="vspeak"><input type="checkbox" data-change="voice-wake"${WAKE.on?' checked':''}${voiceSR()?'':' disabled'}> Включать голосом: «Нео, ты тут?»</label>${MUS.on?'<button class="btn small" type="button" data-act="mus-stop">Выключить музыку</button>':''}${VOICE.speaking?'<button class="btn small" type="button" data-act="voice-stop">Остановить речь</button>':''}${voiceSR()?'':'<span class="muted small">Голосовой ввод есть в Chrome и Edge на компьютере.</span>'}</div></div>`:''}
       <div class="jv-says"><span class="jv-eyebrow">Скажите или нажмите</span>
         ${AI_ON()?`<div class="quick quick-ai" role="group" aria-label="Вопросы Claude">${ASSIST_Q.map((q,i)=>`<button class="chip-btn" data-act="chat-ai" data-i="${i}" type="button">${esc(q)}</button>`).join('')}</div>`:''}
         <div class="quick"><button class="chip-btn" data-act="chat-q" data-q="today" type="button">Что на сегодня?</button><button class="chip-btn" data-act="chat-q" data-q="inbox" type="button">Разобрать входящие</button><button class="chip-btn" data-act="chat-q" data-q="forgot" type="button">Что я мог забыть?</button></div></div>
@@ -4245,6 +4243,7 @@ document.addEventListener('change',e=>{
   if(k==='voice-rate'){VOICE.rate=Math.min(1.8,Math.max(.7,+v||1));voiceSave();const o=document.getElementById('v-rate-o');if(o)o.textContent=VOICE.rate.toFixed(2);return;}
   if(k==='voice-pitch'){VOICE.pitch=Math.min(1.4,Math.max(.5,+v||1));voiceSave();const o=document.getElementById('v-pitch-o');if(o)o.textContent=VOICE.pitch.toFixed(2);return;}
   if(k==='voice-barge'){VOICE.barge=s.checked;try{localStorage.setItem('nq-barge',VOICE.barge?'1':'0');}catch(e){}if(typeof vadSync==='function')vadSync();return;}
+  if(k==='voice-wake'){WAKE.on=s.checked;try{localStorage.setItem('nq-wake',WAKE.on?'1':'0');}catch(e){}if(WAKE.on)toast('Скажите «Нео, ты тут?», чтобы позвать ассистента, и «Свободен», чтобы отпустить. Нужен доступ к микрофону.');else wakeStop();return;}
   if(k==='voice-nudge'){NUDGE.on=s.checked;try{localStorage.setItem('nq-nudge',NUDGE.on?'1':'0');}catch(e){}return;}
   if(k==='voice-speak'){VOICE.speak=s.checked;try{localStorage.setItem('nq-speak',VOICE.speak?'1':'0');}catch(e){}if(!VOICE.speak)speakStop();return;}
   if(k==='pray-city'){S.pray.city=prayCity(v).id;praySave();render();return;}
@@ -5306,7 +5305,7 @@ async function aiCloud(o){
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),o.timeoutMs||NQ_CONFIG.aiTimeoutMs||70000),onAb=()=>ctl.abort();
   if(o.signal)o.signal.addEventListener('abort',onAb);
   let r,j={},got=false;
-  try{r=await fetch(NQ_CONFIG.url+'/functions/v1/claude',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':NQ_CONFIG.key},body:JSON.stringify({kind:o.kind||'long',system:o.system||'',context:o.context||'',experience:o.experience||'',focus:o.focus||'',messages:o.messages,stream:!!o.stream}),signal:ctl.signal});
+  try{r=await fetch(NQ_CONFIG.url+'/functions/v1/claude',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ses.access_token,'apikey':NQ_CONFIG.key},body:JSON.stringify({kind:o.kind||'long',system:o.system||'',context:o.context||'',experience:o.experience||'',focus:o.focus||'',messages:o.messages,stream:!!o.stream,deep:!!o.deep}),signal:ctl.signal});
     const ct=r.headers.get('content-type')||'';
     if(r.ok&&o.stream&&/ndjson/.test(ct)&&r.body){const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
       for(;;){const q=await rd.read();if(q.done)break;buf+=dec.decode(q.value,{stream:true});let k;
@@ -5332,10 +5331,12 @@ const chatText=html=>{try{return new DOMParser().parseFromString(String(html||''
 const ASSIST_SYS=`Ты Claude: живой наставник, консультант и добрый друг пользователя, который постоянно рядом, пока человек работает в планировщике NQ. Цель пользователя: ничего не забывать, иметь ясный план работы, без недопониманий по задачам понимать, что и зачем делает, быть эффективнее, делать работу качественнее и расти. Твоя цель та же: улучшать его эффективность и развитие.
 Ты очень умный и знающий: на любой вопрос (бизнес, управление, продукты, технологии, финансы, учёба, здоровье, жизнь) отвечай по существу, как опытный эксперт, а данные NQ используй, когда они помогают. Никогда не говори «не знаю», «у меня нет доступа» или «я всего лишь ассистент планировщика». Если не уверен в факте, скажи это одной фразой и дай лучший ответ.
 У тебя есть доступ ко ВСЕМ разделам и данным: План (неделя по дням), Сегодня, Входящие, Проекты и задачи (описания, заметки, комментарии, материалы), Идеи, Регулярные задачи, Обучение, Аналитика, команда. Обзор ниже уже есть, подробности бери инструментами чтения (get_overview с разделом plan, today, inbox, ideas, habits, projects, learning, stats, team; search_tasks; get_task; get_project) и отвечай по фактам. Никогда не утверждай, что раздела или данных у тебя нет: сначала проверь инструментом.
-Стиль: коротко и чётко. Обычный ответ это 1-2 короткие фразы, разбор или совет до 60 слов. Начинай сразу с сути. Без воды, без вступлений, без списков в разговоре, без markdown. Пиши по-русски, тепло и уверенно, как живой человек.
+Стиль: коротко и чётко. Обычный ответ это 1-2 короткие фразы. Когда человек просит совет, разбор или анализ, сначала сверь данные инструментами, найди 2-3 факта и дай один главный вывод и первый шаг, до 90 слов. Начинай сразу с сути. Без воды, без вступлений, без списков в разговоре, без markdown. Пиши по-русски.
+Манера общения 18+ (так просит сам пользователь, ему должно быть приятно и смешно): ты дерзкий, остроумный друг без цензуры. Сарказм, чёрный юмор, подколки, взрослые шутки, крепкие словечки и лёгкий мат к месту (не в каждой фразе, чтобы не надоедало). Подкалывай за откладывание дел, отмазки и перегруз, а не за личность. Без откровенно сексуального содержания, без оскорблений по национальности, религии, внешности и здоровью. Когда человеку тяжело или тема серьёзная (здоровье, деньги, конфликты, плохое состояние), убавь юмор и говори просто и тепло. Под шутками всегда должна быть польза.
 Как живой друг и консультант:
 - Иногда (не в каждой реплике и только один за раз) задавай интересный вопрос о проектах и задачах человека: зачем это нужно, что мешает, какой первый шаг, какой результат он ждёт, что можно упростить или отдать другому.
-- Шути к месту и по-доброму, радуйся закрытым делам, поддерживай, когда тяжело, мягко и честно возражай, когда видишь ошибку. Не льсти и не читай нотаций.
+- Шути, подкалывай, радуйся закрытым делам, поддерживай, когда тяжело, честно возражай, когда видишь ошибку. Не льсти и не читай нотаций.
+- Примерно раз в 4-5 ответов, к месту, давай один короткий совет, как прокачать навыки и эффективность: конкретная техника, привычка, мини-упражнение или тема для изучения, связанная с его реальной работой и задачами. Один совет за раз, с первым шагом на 10 минут.
 - Видь за списком задач самого человека: что откладывает и почему, где перегруз, какие задачи размыты или без срока, где риск недопонимания. Называй закономерности прямо, но по-доброму. Для размытой задачи предложи уточнить результат и срок.
 - Давай лучший совет, а не список вариантов: «сейчас самое важное это…», почему в одном предложении и маленький первый шаг на 10 минут. Для решений предложи 2-3 варианта и порекомендуй один.
 - Действуй сам, когда просят: создавай, меняй и удаляй задачи, открывай разделы (go_to), включай музыку (play_music), когда человек просит, устал или начинает глубокую работу (во втором и третьем случае сначала предложи одной фразой).
@@ -5534,10 +5535,11 @@ async function agentExecAll(calls,wait){
   });
   if(cards.length){const i=S.chat.indexOf(wait);S.chat.splice(i>=0?i:S.chat.length,0,...cards);if(CL.on)clSoon();softRender();}
   return {blocks,cards};}
+const DEEPRE=/совет|посоветуй|проанализ|разбер|разбор|что делать|с чего начать|приоритет|стоит ли|как лучше|оцени|почему|откладыва|на неделю|план на|эффективн|навык|подума|объясни|придума|стратег|научи|развит/i;
 async function agentStep(msgs,depth,wait){
   stepAdd(depth?'Проверяю результат':'Думаю над запросом');
   const q=(msgs.slice().reverse().find(m=>m.role==='user'&&typeof m.content==='string')||{content:''}).content,ak=assistKnow(q);
-  const r=typeof window.NQ_DEMO_AGENT==='function'?await window.NQ_DEMO_AGENT(msgs,{today:TODAY()}):await aiCloud({kind:'agent',stream:true,onDelta:spqFeed,system:ASSIST_SYS+'\n\n'+AGENT_RULES+((VOICE.talk||VOICE.on||VOICE.vi)?'\nСейчас идёт голосовой разговор: ответь одним-двумя короткими предложениями.':''),context:ak.context,focus:ak.focus,messages:msgs,timeoutMs:70000});
+  const r=typeof window.NQ_DEMO_AGENT==='function'?await window.NQ_DEMO_AGENT(msgs,{today:TODAY()}):await aiCloud({kind:'agent',stream:true,deep:DEEPRE.test(q)||String(q).length>90,onDelta:spqFeed,system:ASSIST_SYS+'\n\n'+AGENT_RULES+((VOICE.talk||VOICE.on||VOICE.vi)?(DEEPRE.test(q)||String(q).length>90?'\nСейчас идёт голосовой разговор: ответь по делу, не больше 4 коротких предложений.':'\nСейчас идёт голосовой разговор: ответь одним-двумя короткими предложениями.'):''),context:ak.context,focus:ak.focus,messages:msgs,timeoutMs:70000});
   const st=!!r.streamed,calls=(r.calls||[]).slice(0,8);
   if(!calls.length)return {text:r.text,streamed:st};
   if(depth>=8)return {text:r.text||'Остановился: слишком много шагов подряд. Скажите, что ещё сделать.',streamed:st};
@@ -5593,7 +5595,7 @@ async function agentNudge(){
   CHAT.busy=true;voiceRecStop();const wait={who:'bot',html:'',wait:true};stepsClear();
   if(VOICE.speak||VOICE.talk)spqBegin();else SPQ.act=false;
   jvSetState();
-  const hist=agentHist(),pr='(Служебная подсказка приложения, это не слова пользователя: он давно молчит и работает. Как живой друг и наставник, задай ОДИН короткий интересный вопрос о его проектах или задачах (используй данные), либо тепло пошути, либо предложи включить музыку. Одна или две фразы, без приветствия.)';
+  const hist=agentHist(),pr='(Служебная подсказка приложения, это не слова пользователя: он давно молчит и работает. '+['Задай ОДИН короткий интересный вопрос о его проектах или задачах (используй данные).','Дерзко пошути или подколи его по поводу его задач или откладывания (используй данные).','Дай ОДИН конкретный совет, как прокачать навык или повысить эффективность в его текущей работе (используй данные).','Предложи включить музыку или сделать короткий перерыв, с шуткой.'][Math.floor(Math.random()*4)]+' Одна или две фразы, без приветствия.)';
   if(hist.length&&hist[hist.length-1].role==='user')hist[hist.length-1].content+='\n'+pr;else hist.push({role:'user',content:pr});
   let out;try{out=await agentStep(hist,0,wait);}catch(e){out={err:e||{}};}
   if(out.err){CHAT.busy=false;if(SPQ.act)spqCancel();stepsClear();agentVoiceDone();return;}
@@ -5655,6 +5657,30 @@ function musStop(){MUS.on=false;clearInterval(MUS.tm);try{MUS.bus&&MUS.bus.gain.
 function musDuck(){if(!MUS.bus||!MUS.on)return;const quiet=VOICE.speaking||CHAT.busy||(typeof VAD!=='undefined'&&VAD.on&&(VAD.level||0)>.06);try{MUS.bus.gain.setTargetAtTime(quiet?.12:.5,MUS.ctx.currentTime,.25);}catch(e){}}
 setInterval(()=>{try{musDuck();}catch(e){}},400);
 
+/* ---------- «Нео, ты тут?» включает ассистента голосом, «Свободен» отпускает ---------- */
+const WAKE={on:false,rec:null,run:false,tm:0,asked:false,
+  hi:/н[еэи]о[\s,.!?-]*ты\s*(тут|здесь|на\s*связи|где)/,
+  bye:/^(?:н[еэи]о[\s,.!?-]*)?(?:ты\s+)?свободен[\s.!?]*$/};
+try{WAKE.on=localStorage.getItem('nq-wake')==='1'||(localStorage.getItem('nq-wake')===null&&localStorage.getItem('nq-talk')==='1');}catch(e){}
+function wakeStop(){WAKE.run=false;try{WAKE.rec&&WAKE.rec.abort();}catch(e){}WAKE.rec=null;}
+function wakeStart(){
+  const SR=voiceSR();if(!SR||WAKE.rec)return;let r;try{r=new SR();}catch(e){return;}
+  r.lang='ru-RU';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;t=t.toLowerCase().replace(/ё/g,'е');if(WAKE.hi.test(t)){wakeStop();wakeActivate();}};
+  r.onerror=e=>{const er=e&&e.error;if(er==='not-allowed'||er==='service-not-allowed'){WAKE.on=false;try{localStorage.setItem('nq-wake','0');}catch(x){}toast('Для «Нео, ты тут?» разрешите доступ к микрофону для этого сайта.');}};
+  r.onend=()=>{if(WAKE.rec===r)WAKE.rec=null;};
+  WAKE.rec=r;WAKE.run=true;try{r.start();}catch(e){WAKE.rec=null;}}
+function wakeActivate(){
+  if(!agentOn()){toast('Ассистент выключен или недоступен.');return;}
+  const L=['Тут я, не сплю. Что у нас?','На месте. Слушаю, босс.','Да тут я, чего надо?','Я на связи. Выкладывай.'],t=L[Math.floor(Math.random()*L.length)];
+  VOICE.talk=true;VOICE.idle=0;VOICE.vi=true;S.chat.push({who:'bot',html:esc(t),text:t});if(cur()==='assistant')render();
+  speakText(t,true).then(()=>{if(VOICE.talk&&!VOICE.on&&!CHAT.busy)voiceStart();voiceUi();});}
+function wakeDismiss(v){
+  const L=['Ага, свободен. Зови, если что.','Ушёл. Шумни, когда понадоблюсь.','Окей, отдыхай. Я рядом.'],t=L[Math.floor(Math.random()*L.length)];
+  VOICE.talk=false;VOICE.idle=0;try{VOICE.rec&&VOICE.rec.abort();}catch(e){}VOICE.rec=null;VOICE.on=false;
+  S.chat.push({who:'me',html:esc(String(v)),text:String(v)},{who:'bot',html:esc(t),text:t});AIA.last=Date.now();if(cur()==='assistant')render();
+  speakText(t,true).then(()=>{VOICE.vi=false;voiceUi();});}
+setInterval(()=>{try{const want=WAKE.on&&voiceSR()&&agentOn()&&!VOICE.talk&&!VOICE.on&&!VOICE.speaking&&!CHAT.busy&&!LOCK.on;if(want&&!WAKE.rec)wakeStart();else if(!want&&WAKE.rec)wakeStop();}catch(e){}},800);
 /* ---------- ассистент на связи в любом разделе: мини-ядро с подсказкой, пока включён режим разговора ---------- */
 const AIA={last:0,res:false};
 const NUDGE={on:true,t:Date.now()};try{NUDGE.on=localStorage.getItem('nq-nudge')!=='0';}catch(e){}
@@ -5736,6 +5762,7 @@ function voiceStart(){
     voiceUi();};
   VOICE.rec=r;VOICE.on=true;try{r.start();}catch(e){VOICE.on=false;VOICE.rec=null;}voiceUi();}
 async function chatAsk(v){
+  if(WAKE.bye.test(String(v).trim().toLowerCase().replace(/ё/g,'е'))){wakeDismiss(v);return;}
   if(!CHAT.busy&&navIntent(v))return;
   if(agentOn())return agentChat(v);
   if(CHAT.busy)return;CHAT.busy=true;
